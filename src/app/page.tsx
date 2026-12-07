@@ -10,6 +10,12 @@ import { getPublishedApps } from "@/server/apps";
 
 export const revalidate = 60;
 
+const startGuides = [
+  { slug: "cuenote", title: "CueNote로 발표 리허설하기", description: "짧은 발표 원고를 읽으면서 화면의 글자 크기와 스크롤 속도를 맞춥니다." },
+  { slug: "korean-crossword-puzzle", title: "가로세로 낱말퍼즐의 교차점 찾기", description: "단서의 답을 적고 가로·세로에서 공유하는 한 글자로 다음 답을 좁힙니다." },
+  { slug: "my-love-sudoku", title: "내사랑 스도쿠에서 첫 칸 결정하기", description: "가로줄, 세로줄, 3×3 구역을 대조해 숫자가 하나로 좁혀지는 칸을 찾습니다." },
+];
+
 const homeFaqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -95,6 +101,21 @@ export default async function HomePage() {
         </ScrollVideoHero>
 
         <FeaturedApps apps={portfolioApps} />
+        <section id="start-guides" aria-labelledby="start-guides-title" className="mx-auto max-w-6xl px-6 py-12">
+          <h2 id="start-guides-title" className="text-2xl font-bold tracking-tight sm:text-3xl">앱 사용 가이드</h2>
+          <p className="mt-3 max-w-2xl leading-7 text-zinc-700">앱을 열기 전에 짧은 연습 예제로 조작법과 확인할 결과를 살펴보세요.</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+            {startGuides.map((guide) => (
+              <li key={guide.slug} className="rounded-2xl border border-zinc-200 bg-white p-5">
+                <h3 className="text-base font-bold">
+                  <Link href={`/apps/${guide.slug}#quick-start`} className="underline decoration-lime-500 decoration-2 underline-offset-4 hover:text-lime-800">{guide.title}</Link>
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-zinc-700">{guide.description}</p>
+              </li>
+            ))}
+          </ul>
+          <Link href="/ai-board" className="mt-6 inline-block font-semibold text-lime-800 underline underline-offset-4">AI 활용 기술 가이드 보기</Link>
+        </section>
         <Features />
         <section aria-labelledby="home-faq-title" className="mx-auto max-w-4xl px-6 py-16">
           <h2 id="home-faq-title" className="text-2xl font-bold tracking-tight">AI 개발 및 기술 컨설팅 자주 묻는 질문</h2>
