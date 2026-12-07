@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 import { getPublishedApps } from "@/server/apps";
-import { INITIAL_POSTS } from "@/domain/board/data";
+import { EDITORIAL_ARTICLES, EDITORIAL_REVISED } from "@/domain/board/editorial";
 
 // Regenerate hourly so a newly published app appears without a redeploy.
 export const revalidate = 3600;
@@ -9,7 +9,7 @@ export const revalidate = 3600;
 const staticRoutes = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/apps", changeFrequency: "weekly" as const, priority: 0.9 },
-  { path: "/ai-board", changeFrequency: "daily" as const, priority: 0.9 },
+  { path: "/ai-board", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/brand-story", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/about", changeFrequency: "monthly" as const, priority: 0.6 },
   { path: "/contact", changeFrequency: "monthly" as const, priority: 0.6 },
@@ -35,9 +35,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...INITIAL_POSTS.map((post) => ({
+    ...EDITORIAL_ARTICLES.map((post) => ({
       url: `${siteUrl}/ai-board/${post.slug}`,
-      lastModified: new Date(post.createdAt),
+      lastModified: new Date(`${EDITORIAL_REVISED}T00:00:00+09:00`),
       changeFrequency: "weekly" as const,
       priority: 0.85,
     })),

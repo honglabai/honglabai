@@ -7,7 +7,7 @@ import { getSiteUrl } from "@/lib/site-url";
 export const metadata: Metadata = {
   title: "회사 소개 및 기술 전문성 | HongLabAI",
   description:
-    "HongLabAI의 설립 목적, AI 소프트웨어 엔지니어링 원칙, E-E-A-T 기술 콘텐츠 검증 기준 및 비즈니스 거버넌스를 소개합니다.",
+    "HongLabAI의 설립 목적, AI 소프트웨어 엔지니어링 원칙, 기술 콘텐츠 편집 기준 및 비즈니스 거버넌스를 소개합니다.",
   keywords: [
     "HongLabAI 소개",
     "홍랩에이아이",
@@ -43,7 +43,7 @@ const domains = [
   {
     icon: "⚡",
     title: "비즈니스 DX & 워크플로우 자동화",
-    description: "24/7 고객 상담 챗봇, 비정형 PDF/계약서 데이터 추출 파이프라인으로 기업의 반복 수작업을 제로화합니다.",
+    description: "24/7 고객 상담 챗봇, 비정형 PDF/계약서 데이터 추출 파이프라인으로 반복 작업을 자동화하고 사람이 확인해야 할 단계를 설계합니다.",
   },
   {
     icon: "🚀",
@@ -55,18 +55,18 @@ const domains = [
 const editorialStandards = [
   {
     number: "01",
-    title: "실제 프로덕션 코드 기반 검증",
-    description: "단순 개념 설명이나 번역 문서가 아닌, 실제 프로덕션 환경에서 작동 테스트를 마친 안전한 구현 코드와 아키텍처만을 다룹니다.",
+    title: "예제와 실제 운영 결과의 구분",
+    description: "연습용 입력은 가상 예제로 명시하고, 운영 결과인 경우 확인한 환경과 적용 범위를 함께 밝힙니다.",
   },
   {
     number: "02",
-    title: "객관적 벤치마크 및 지표 제시",
-    description: "레이턴시, 토큰 소모량, 정확도 지표(Accuracy/Recall) 등 정량적으로 측정 가능한 벤치마크 결과를 투명하게 공유합니다.",
+    title: "수치의 근거 확인",
+    description: "속도·정확도·비용을 비교할 때는 측정 조건, 표본과 산정 방법을 제시합니다. 확인할 수 없는 성과 수치는 게시하지 않습니다.",
   },
   {
     number: "03",
-    title: "재현 가능성(Reproducibility) 보장",
-    description: "공유되는 모든 튜토리얼은 표준 오픈소스 라이브러리와 최신 프레임워크 기반으로 다른 엔지니어가 즉시 재현할 수 있도록 단계별로 기술합니다.",
+    title: "실행 방법과 정정 기록",
+    description: "따라 할 수 있는 글에는 입력과 예상 결과를 적습니다. 중대한 오류를 고친 글에는 바뀐 내용과 수정일을 표시합니다.",
   },
 ];
 
@@ -166,16 +166,16 @@ export default function AboutPage() {
           </div>
 
           {/* Editorial Guidelines (E-E-A-T) */}
-          <div className="rounded-3xl border border-zinc-200 bg-zinc-900 p-8 sm:p-10 text-white">
+          <div id="editorial" className="scroll-mt-28 rounded-3xl border border-zinc-200 bg-zinc-900 p-8 sm:p-10 text-white">
             <div className="mb-8">
               <span className="rounded-full bg-accent/20 px-3 py-1 text-xs font-bold text-accent">
-                E-E-A-T 검증 체계
+                콘텐츠 운영
               </span>
               <h2 className="mt-3 text-2xl sm:text-3xl font-black">
-                HongLabAI 기술 콘텐츠 발행 및 검증 기준
+                HongLabAI 기술 콘텐츠 편집 기준
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                구글 검색 품질 가이드라인과 글로벌 엔지니어링 표준에 입각하여, 독자들에게 신뢰할 수 있는 정보를 제공합니다.
+                게시한 글에서 사실과 예시를 구분합니다. 오류를 발견하셨다면 문의 페이지로 글 주소와 확인한 내용을 알려주세요.
               </p>
             </div>
 
