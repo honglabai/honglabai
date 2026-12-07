@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSiteUrl } from "@/lib/site-url";
-import { INITIAL_POSTS } from "@/domain/board/data";
+import { EDITORIAL_ARTICLES, EDITORIAL_AUTHOR } from "@/domain/board/editorial";
 import { getPublishedApps } from "@/server/apps";
 
 export const dynamic = "force-static";
@@ -20,16 +20,16 @@ export async function GET() {
   const apps = await getPublishedApps();
   const buildDate = new Date().toUTCString();
 
-  const boardItemsXml = INITIAL_POSTS.map((post) => {
-    const pubDate = new Date(post.createdAt).toUTCString();
+  const boardItemsXml = EDITORIAL_ARTICLES.map((post) => {
+    const pubDate = new Date(`${post.firstPublished}T00:00:00+09:00`).toUTCString();
     const link = `${siteUrl}/ai-board/${post.slug}`;
     return `    <item>
       <title><![CDATA[${post.title}]]></title>
       <link>${link}</link>
       <guid isPermaLink="true">${link}</guid>
       <description><![CDATA[${post.summary}]]></description>
-      <author>honglabai@gmail.com (${escapeXml(post.author)})</author>
-      <category><![CDATA[${post.treeName || post.rootTreeName}]]></category>
+      <author>honglabai@gmail.com (${escapeXml(EDITORIAL_AUTHOR)})</author>
+      <category><![CDATA[${post.topic}]]></category>
       <pubDate>${pubDate}</pubDate>
     </item>`;
   }).join("\n");
