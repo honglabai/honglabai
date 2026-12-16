@@ -40,6 +40,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/dev-log" className="hover:text-zinc-950 transition-colors">
+                  앱 개발 과정 게시판
+                </Link>
+              </li>
+              <li>
                 <Link href="/ai-board" className="hover:text-zinc-950 transition-colors">
                   AI 활용 트리 게시판
                 </Link>

@@ -9,6 +9,7 @@ export const revalidate = 3600;
 const staticRoutes = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/apps", changeFrequency: "weekly" as const, priority: 0.9 },
+  { path: "/dev-log", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/ai-board", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/brand-story", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/about", changeFrequency: "monthly" as const, priority: 0.6 },

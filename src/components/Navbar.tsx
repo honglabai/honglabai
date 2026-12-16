@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 const navigation = [
   { href: "/apps", label: "앱 포트폴리오" },
+  { href: "/dev-log", label: "개발 과정" },
   { href: "/#services", label: "서비스" },
   { href: "/ai-board", label: "AI 활용", badge: "게시판" },
   { href: "/brand-story", label: "브랜드 스토리" },
