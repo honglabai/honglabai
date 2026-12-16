@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getSiteUrl } from "@/lib/site-url";
 import {
   ALL_DEVLOG_POSTS,
   DEVLOG_APP_FOLDERS,
@@ -62,8 +63,57 @@ export default async function DevLogPostDetailPage({
       ? siblingPosts[currentIdx + 1]
       : null;
 
+  const siteUrl = getSiteUrl();
+  const articleUrl = `${siteUrl}/dev-log/${post.appSlug}/${post.slug}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: post.title,
+    description: post.summary,
+    image: `${siteUrl}${post.heroImage}`,
+    datePublished: `${post.date}T00:00:00+09:00`,
+    dateModified: `${post.date}T00:00:00+09:00`,
+    inLanguage: "ko-KR",
+    mainEntityOfPage: articleUrl,
+    author: {
+      "@type": "Person",
+      name: "홍은선",
+      jobTitle: "Founder & Lead AI Engineer",
+      url: `${siteUrl}/about`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "HongLabAI",
+      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/icon.svg`,
+      },
+    },
+    keywords: post.tags.join(", "),
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "홈", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "개발 과정", item: `${siteUrl}/dev-log` },
+      { "@type": "ListItem", position: 3, name: folder.name, item: `${siteUrl}/dev-log?app=${folder.appSlug}` },
+      { "@type": "ListItem", position: 4, name: post.title, item: articleUrl },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-paper text-zinc-950">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Navbar />
       <main id="main-content" className="mx-auto max-w-7xl px-4 sm:px-6 pt-28 pb-24">
         {/* Breadcrumb */}
@@ -278,6 +328,25 @@ export default async function DevLogPostDetailPage({
                 {post.outcome}
               </p>
             </section>
+
+            {/* Author & Editorial Trust Box (E-E-A-T) */}
+            <aside className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
+              <div>
+                <p className="text-xs font-bold text-zinc-500">작성 및 기술 검수</p>
+                <p className="mt-1 text-sm font-bold text-zinc-950">
+                  홍은선 · HongLabAI 대표 / Lead AI Engineer
+                </p>
+                <p className="mt-1 text-xs text-zinc-600">
+                  실제 운영 중인 {folder.name}의 설계·구현·배포 경험을 바탕으로 직접 기록한 1차 엔지니어링 문서입니다.
+                </p>
+              </div>
+              <Link
+                href="/about#editorial"
+                className="shrink-0 rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-bold text-zinc-800 hover:border-zinc-950 transition"
+              >
+                콘텐츠 편집 기준
+              </Link>
+            </aside>
 
             {/* Prev / Next Step Navigation */}
             <footer className="mt-10 grid grid-cols-1 gap-3 border-t border-zinc-200 pt-7 sm:grid-cols-2">

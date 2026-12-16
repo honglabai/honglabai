@@ -64,6 +64,15 @@ export default function Contact() {
         }),
       });
       const result = (await response.json()) as { message?: string };
+      if (response.status === 503) {
+        const subject = encodeURIComponent(`[HongLabAI 문의] ${name} (${inquiryType})`);
+        const body = encodeURIComponent(
+          `이름: ${name}\n회사/팀: ${company || "미입력"}\n회신 이메일: ${email}\n문의 유형: ${inquiryType}\n\n문의 내용:\n${projectDesc}`
+        );
+        window.location.href = `mailto:honglabai@gmail.com?subject=${subject}&body=${body}`;
+        setNotice("이메일 작성 창을 열었습니다. 자동 실행되지 않으면 honglabai@gmail.com으로 직접 보내주세요. 영업일 기준 24시간 내 회신합니다.");
+        return;
+      }
       if (!response.ok) throw new Error(result.message || "문의 접수에 실패했습니다.");
 
       setNotice(result.message || "문의가 접수되었습니다.");
@@ -113,7 +122,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-bold text-zinc-950">이메일</h3>
-                  <p className="text-sm text-zinc-600"><a href="mailto:honglabai@gmail.com" className="transition-colors hover:text-white">honglabai@gmail.com</a></p>
+                  <p className="text-sm text-zinc-600"><a href="mailto:honglabai@gmail.com" className="font-medium text-zinc-900 underline decoration-accent-strong transition-colors hover:text-zinc-950">honglabai@gmail.com</a></p>
                 </div>
               </div>
             </div>

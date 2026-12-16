@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { productLabels } from "@/domain/apps/types";
+import { getDevLogPostsByApp } from "@/domain/devlog/index";
 import { getPublishedAppBySlug } from "@/server/apps";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -132,6 +133,7 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
     ["웹·데모", app.web_url],
   ].filter((entry): entry is [string, string] => Boolean(entry[1]));
   const firstUseGuide = firstUseGuides.get(app.slug);
+  const devLogPosts = getDevLogPostsByApp(app.slug);
 
   // SoftwareApplication markup so each portfolio entry can surface as a rich
   // result rather than a generic page.
@@ -288,6 +290,53 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
                       <strong>결과 확인:</strong> {firstUseGuide.practice.result}
                     </p>
                   </div>
+                </section>
+              ) : null}
+
+              {devLogPosts.length > 0 ? (
+                <section
+                  aria-labelledby="app-devlog-title"
+                  className="mt-10 border-t border-zinc-200 pt-8"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 id="app-devlog-title" className="text-2xl font-black md:text-3xl">
+                        실제 개발 과정 ({devLogPosts.length}단계 아카이브)
+                      </h2>
+                      <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+                        기획, 핵심 아키텍처 구현, UI/UX 개선, 최적화 및 출시까지 {app.name}의 제작 전 과정을 기록했습니다.
+                      </p>
+                    </div>
+                    <Link
+                      href={`/dev-log?app=${app.slug}`}
+                      className="rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-bold text-zinc-900 hover:border-zinc-950 transition"
+                    >
+                      전체 폴더 열기 →
+                    </Link>
+                  </div>
+                  <ol className="mt-6 grid gap-3 sm:grid-cols-2">
+                    {devLogPosts.map((post) => (
+                      <li key={post.id}>
+                        <Link
+                          href={`/dev-log/${post.appSlug}/${post.slug}`}
+                          className="block h-full rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 transition hover:border-lime-500 hover:bg-white"
+                        >
+                          <div className="flex items-center gap-2 text-[11px] font-bold">
+                            <span className="rounded bg-zinc-950 px-2 py-0.5 font-mono text-accent">
+                              STEP {String(post.stepNumber).padStart(2, "0")}
+                            </span>
+                            <span className="text-lime-800">{post.stage}</span>
+                          </div>
+                          <p className="mt-2 text-sm font-bold text-zinc-950 leading-snug">
+                            {post.title}
+                          </p>
+                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-600">
+                            {post.summary}
+                          </p>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
                 </section>
               ) : null}
             </div>

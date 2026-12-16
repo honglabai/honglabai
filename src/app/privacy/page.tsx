@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const EFFECTIVE_DATE = "2026-11-11";
+const EFFECTIVE_DATE = "2026-12-16";
 
 const collected = [
   ["이름", "문의자 식별 및 회신"],
@@ -78,10 +78,10 @@ export default function PrivacyPage() {
             </p>
             <ul className="mt-4 space-y-3 text-zinc-600 text-sm">
               <li>
-                <strong className="text-zinc-950">Supabase Inc.</strong> — 데이터베이스 및 인증 인프라 (보관 리전: 대한민국 서울)
+                <strong className="text-zinc-950">Vercel Inc.</strong> — 엣지 CDN 및 글로벌 웹 호스팅 (저장 위치: 글로벌 엣지 네트워크)
               </li>
               <li>
-                <strong className="text-zinc-950">Vercel Inc.</strong> — 엣지 CDN 및 글로벌 웹 호스팅 (저장 위치: 글로벌 엣지 네트워크)
+                <strong className="text-zinc-950">Google LLC</strong> — Google AdSense 광고 게재 및 Google Search Console 통계 분석
               </li>
             </ul>
           </section>

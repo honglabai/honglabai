@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSiteUrl } from "@/lib/site-url";
 import { EDITORIAL_ARTICLES, EDITORIAL_AUTHOR } from "@/domain/board/editorial";
+import { ALL_DEVLOG_POSTS } from "@/domain/devlog/index";
 import { getPublishedApps } from "@/server/apps";
 
 export const dynamic = "force-static";
@@ -49,6 +50,24 @@ export async function GET() {
     </item>`;
   }).join("\n");
 
+  const devLogItemsXml = [...ALL_DEVLOG_POSTS]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 36)
+    .map((post) => {
+      const pubDate = new Date(`${post.date}T00:00:00+09:00`).toUTCString();
+      const link = `${siteUrl}/dev-log/${post.appSlug}/${post.slug}`;
+      return `    <item>
+      <title><![CDATA[${post.title}]]></title>
+      <link>${link}</link>
+      <guid isPermaLink="true">${link}</guid>
+      <description><![CDATA[${post.summary}]]></description>
+      <author>honglabai@gmail.com (${escapeXml(EDITORIAL_AUTHOR)})</author>
+      <category><![CDATA[개발 과정 · ${post.stage}]]></category>
+      <pubDate>${pubDate}</pubDate>
+    </item>`;
+    })
+    .join("\n");
+
   const rssFeedXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -59,6 +78,7 @@ export async function GET() {
     <lastBuildDate>${buildDate}</lastBuildDate>
     <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml"/>
 ${boardItemsXml}
+${devLogItemsXml}
 ${appItemsXml}
   </channel>
 </rss>`;

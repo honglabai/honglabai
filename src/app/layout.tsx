@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Orbitron } from "next/font/google";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -167,14 +166,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link rel="preload" as="image" href="/media/hero-poster.webp" fetchPriority="high" />
         <link rel="alternate" type="application/rss+xml" title="HongLabAI RSS Feed" href="/rss.xml" />
-      </head>
-      <body className="overflow-x-hidden antialiased">
-        {/* Google AdSense loaded with lazyOnload strategy so it doesn't compete with critical paint / main thread */}
-        <Script
+        {/* Google AdSense verification & Auto Ads script in <head> for crawler reliability */}
+        <script
+          async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8675047967209162"
-          strategy="lazyOnload"
           crossOrigin="anonymous"
         />
+      </head>
+      <body className="overflow-x-hidden antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 import { getPublishedApps } from "@/server/apps";
 import { EDITORIAL_ARTICLES, EDITORIAL_REVISED } from "@/domain/board/editorial";
+import { ALL_DEVLOG_POSTS } from "@/domain/devlog/index";
 
 // Regenerate hourly so a newly published app appears without a redeploy.
 export const revalidate = 3600;
@@ -41,6 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(`${EDITORIAL_REVISED}T00:00:00+09:00`),
       changeFrequency: "weekly" as const,
       priority: 0.85,
+    })),
+    ...ALL_DEVLOG_POSTS.map((post) => ({
+      url: `${siteUrl}/dev-log/${post.appSlug}/${post.slug}`,
+      lastModified: new Date(`${post.date}T00:00:00+09:00`),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
   ];
 }

@@ -114,7 +114,10 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
-          <Link href="/ai-board" className="mt-6 inline-block font-semibold text-lime-800 underline underline-offset-4">AI 활용 기술 가이드 보기</Link>
+          <div className="mt-6 flex flex-wrap items-center gap-6">
+            <Link href="/dev-log" className="inline-block font-semibold text-lime-800 underline underline-offset-4">12개 앱 실제 개발 과정 (120편) 보기</Link>
+            <Link href="/ai-board" className="inline-block font-semibold text-lime-800 underline underline-offset-4">AI 활용 기술 가이드 보기</Link>
+          </div>
         </section>
         <Features />
         <section aria-labelledby="home-faq-title" className="mx-auto max-w-4xl px-6 py-16">
