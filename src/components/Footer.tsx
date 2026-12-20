@@ -41,12 +41,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/dev-log" className="hover:text-zinc-950 transition-colors">
-                  앱 개발 과정 게시판
+                  앱 설계 노트
                 </Link>
               </li>
               <li>
                 <Link href="/ai-board" className="hover:text-zinc-950 transition-colors">
-                  AI 활용 트리 게시판
+                  AI 활용 기술 가이드
                 </Link>
               </li>
               <li>
@@ -70,7 +70,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-zinc-950 transition-colors">
-                  회사 소개 &amp; 거버넌스
+                  회사 소개
                 </Link>
               </li>
               <li>
@@ -97,7 +97,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/privacy#cookies" className="text-lime-800 font-semibold hover:underline transition-colors">
-                  광고 및 쿠키 정책 (구글 애드센스 고지)
+                  광고 및 쿠키 안내
                 </Link>
               </li>
               <li>
@@ -107,7 +107,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="/ads.txt" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-950 transition-colors">
-                  공식 ads.txt 인증
+                  광고 판매자 정보(ads.txt)
                 </a>
               </li>
             </ul>
@@ -118,7 +118,7 @@ export default function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-600 gap-3">
           <p>© {new Date().getFullYear()} HongLabAI. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <span className="text-[11px] text-zinc-600">Google AdSense Partner Compliant</span>
+            <Link href="/about#editorial" className="underline underline-offset-4">콘텐츠 편집 기준</Link>
             <Link
               href="/admin/login"
               aria-label="관리자 로그인"

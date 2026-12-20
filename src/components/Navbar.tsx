@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 
 const navigation = [
   { href: "/apps", label: "앱 포트폴리오" },
-  { href: "/dev-log", label: "개발 과정" },
+  { href: "/dev-log", label: "앱 설계 노트" },
   { href: "/#services", label: "서비스" },
-  { href: "/ai-board", label: "AI 활용", badge: "게시판" },
+  { href: "/ai-board", label: "AI 활용 기술 가이드" },
   { href: "/brand-story", label: "브랜드 스토리" },
   { href: "/about", label: "소개" },
   { href: "/contact", label: "문의하기" },
@@ -64,19 +64,14 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center space-x-4 lg:space-x-6 xl:space-x-7 md:flex">
+        <div className="hidden items-center space-x-5 xl:flex">
           {navigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="inline-flex items-center gap-1.5 text-sm font-medium tracking-wide text-zinc-700 transition-colors hover:text-zinc-950"
+              className="inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap tracking-wide text-zinc-700 transition-colors hover:text-zinc-950"
             >
               <span>{item.label}</span>
-              {"badge" in item && item.badge ? (
-                <span className="rounded-full bg-accent/40 px-1.5 py-0.2 text-[10px] font-bold text-zinc-950 border border-lime-300">
-                  {item.badge}
-                </span>
-              ) : null}
             </Link>
           ))}
           <Link
@@ -90,7 +85,7 @@ export default function Navbar() {
         <button
           type="button"
           ref={menuButtonRef}
-          className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-900 transition-colors hover:bg-zinc-900/5 md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-900 transition-colors hover:bg-zinc-900/5 xl:hidden"
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-navigation"
           aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
@@ -109,7 +104,7 @@ export default function Navbar() {
       {isMobileMenuOpen ? (
         <div
           id="mobile-navigation"
-          className="animate-fade-in-down absolute top-full left-0 w-full border-b border-zinc-200 bg-white/95 backdrop-blur-lg md:hidden"
+          className="animate-fade-in-down absolute top-full left-0 max-h-[calc(100dvh-5rem)] w-full overflow-y-auto border-b border-zinc-200 bg-white/95 backdrop-blur-lg xl:hidden"
         >
           <div className="flex flex-col space-y-2 p-6">
             {navigation.map((item, index) => (
@@ -121,11 +116,6 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <span>{item.label}</span>
-                {"badge" in item && item.badge ? (
-                  <span className="rounded-full bg-accent/40 px-2 py-0.5 text-[11px] font-bold text-zinc-950">
-                    {item.badge}
-                  </span>
-                ) : null}
               </Link>
             ))}
           </div>

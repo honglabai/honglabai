@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const EFFECTIVE_DATE = "2026-12-16";
+const EFFECTIVE_DATE = "2026-12-21";
 
 const collected = [
   ["이름", "문의자 식별 및 회신"],
   ["이메일 주소", "문의 답변 발송"],
   ["회사명(선택)", "문의 배경 파악"],
   ["문의 유형·문의 내용", "문의 처리 및 상담"],
-  ["접속 로그 및 기기 정보(User-Agent, IP)", "스팸 방지, 서비스 보안 및 통계 분석"],
+  ["접속 로그 및 기기 정보(User-Agent, IP)", "스팸 방지, 서비스 보안 및 접속 오류 확인"],
 ];
 
 export default function PrivacyPage() {
@@ -28,10 +28,7 @@ export default function PrivacyPage() {
           <p className="mt-3 text-sm text-zinc-500">최종 개정일: {EFFECTIVE_DATE}</p>
 
           <p className="mt-8 leading-relaxed text-zinc-600">
-            HongLabAI(이하 &ldquo;회사&rdquo;)는 이용자의 자유와 권리 보호를 최우선으로 하며, 개인정보 보호법,
-            정보통신망 이용촉진 및 정보보호 등에 관한 법률, 그리고 글로벌 웹 광고 표준 정책(Google AdSense 정책 준수)을
-            준수합니다. 본 방침은 회사가 수집하는 정보의 종류, 처리 목적, 제3자 광고 사업자의 쿠키 사용에 대한 권리와
-            선택권을 상세히 안내합니다.
+            홍랩에이아이(HongLabAI, 이하 회사)는 문의에 답하고 사이트를 운영하기 위해 아래와 같이 정보를 처리합니다. 이 방침은 홍랩에이아이 홈페이지에 적용되며, 링크로 이동한 외부 앱과 사이트에는 해당 서비스의 방침이 적용됩니다.
           </p>
 
           <section className="mt-12">
@@ -58,7 +55,7 @@ export default function PrivacyPage() {
               </table>
             </div>
             <p className="mt-4 text-sm text-zinc-500">
-              회사는 사상, 신념, 건강, 정치적 견해 등 민감정보나 주민등록번호 등의 고유식별정보를 절대 수집하지 않습니다.
+              문의에는 주민등록번호, 건강 정보 등 민감한 정보나 다른 사람의 개인정보를 적지 마세요. 기술 추천을 선택하면 프로젝트 내용만 서버에서 키워드와 대조합니다. 이 기능은 문의 내용을 문의 목록에 저장하거나 외부 생성형 AI에 전달하지 않습니다. 별도로 ‘문의 보내기’를 눌러야 접수가 진행됩니다.
             </p>
           </section>
 
@@ -73,20 +70,21 @@ export default function PrivacyPage() {
           <section className="mt-12">
             <h2 className="text-2xl font-bold">3. 개인정보의 제3자 제공 및 국외 이전</h2>
             <p className="mt-3 leading-relaxed text-zinc-600">
-              회사는 원칙적으로 이용자의 개인정보를 외부에 제공하지 않습니다. 단, 안정적인 클라우드 인프라 운영을 위해
-              다음의 위탁 업체를 이용합니다:
+              서비스 제공 과정에서 다음의 외부 서비스를 이용합니다. 글로벌 인프라를 이용하므로 접속 정보 등이 국외에서 처리될 수 있습니다.
             </p>
             <ul className="mt-4 space-y-3 text-zinc-600 text-sm">
               <li>
-                <strong className="text-zinc-950">Vercel Inc.</strong> — 엣지 CDN 및 글로벌 웹 호스팅 (저장 위치: 글로벌 엣지 네트워크)
+                <strong className="text-zinc-950">Vercel Inc.</strong> · 엣지 CDN 및 글로벌 웹 호스팅 (저장 위치: 글로벌 엣지 네트워크)
               </li>
               <li>
-                <strong className="text-zinc-950">Google LLC</strong> — Google AdSense 광고 게재 및 Google Search Console 통계 분석
+                <strong className="text-zinc-950">Google LLC</strong> · 광고 서비스(Google AdSense) 및 검색 실적 확인(Search Console)
+              </li>
+              <li>
+                <strong className="text-zinc-950">Supabase</strong> · 저장소가 연결된 경우 문의 저장 및 과도한 요청 제한. 저장소에 연결할 수 없어 메일 앱이 열리면 이용자가 직접 전송한 이메일로 문의가 전달됩니다.
               </li>
             </ul>
           </section>
 
-          {/* CRITICAL FOR GOOGLE ADSENSE APPROVAL */}
           <section id="cookies" className="mt-12 rounded-2xl border border-lime-300 bg-lime-50/40 p-6 sm:p-8">
             <div className="flex items-center gap-2">
               <span className="flex h-6 w-6 items-center justify-center rounded-md bg-zinc-950 text-xs text-accent font-bold">
@@ -98,9 +96,11 @@ export default function PrivacyPage() {
             </div>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-zinc-700">
               <p>
-                본 사이트는 웹사이트 품질 개선, 트래픽 분석 및 온라인 광고 게재를 위해 쿠키(Cookie) 및 유사한 저장 기술을
-                사용합니다. 특히 구글(Google Inc.)을 포함한 제3자 광고 사업자와 파트너십을 맺고 있으며, 구글 애드센스(Google AdSense)
-                프로그램 정책에 따라 다음 사항을 투명하게 공개합니다:
+                광고 서비스를 이용하는 페이지에서 Google과 그 밖의 광고 사업자는 브라우저의 쿠키를 읽거나 저장하고 웹 비콘 등을 사용할 수 있습니다. 이 과정에서 방문한 페이지 주소, IP 주소, 기기·브라우저 정보와 온라인 식별자가 광고 게재, 측정 및 부정 이용 방지를 위해 처리될 수 있습니다.
+              </p>
+              <p>
+                <a className="font-semibold text-lime-800 underline" href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 파트너 사이트 데이터 사용 방식</a>과{" "}
+                <a className="font-semibold text-lime-800 underline" href="https://support.google.com/adsense/answer/9012903?hl=ko">광고 기술 제공업체 안내</a>에서 처리 방식과 제공업체 정보를 확인할 수 있습니다. 개인 맞춤 광고를 끄더라도 일반 광고는 표시될 수 있습니다.
               </p>
               <ul className="space-y-2.5 list-disc pl-5">
                 <li>
@@ -120,16 +120,16 @@ export default function PrivacyPage() {
                     rel="noopener noreferrer"
                     className="font-bold text-lime-800 underline decoration-2 underline-offset-2"
                   >
-                    Google 광고 설정(https://adssettings.google.com)
+                    Google 광고 설정
                   </a>
                   을 방문하시거나,{" "}
                   <a
-                    href="https://www.aboutads.info/choices"
+                    href="https://optout.aboutads.info/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-bold text-lime-800 underline decoration-2 underline-offset-2"
                   >
-                    AboutAds(www.aboutads.info/choices)
+                    Digital Advertising Alliance의 선택 도구
                   </a>
                   를 통해 제3자 공급업체의 맞춤형 광고용 쿠키 사용을 차단할 수 있습니다.
                 </li>

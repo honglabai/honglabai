@@ -5,9 +5,9 @@ import Navbar from "@/components/Navbar";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "프로젝트 문의 및 AI 기술 상담 | HongLabAI",
+  title: "프로젝트 문의 및 AI 기술 상담",
   description:
-    "AI 소프트웨어 개발, LLM 도입 컨설팅, RAG 구축, 풀스택 웹/앱 외주 개발 문의. 프로젝트 아이디어를 남겨주시면 24시간 이내에 전담 엔지니어가 기술 타당성 검토와 함께 회신합니다.",
+    "AI 소프트웨어 개발, LLM 도입 컨설팅, RAG 구축, 풀스택 웹/앱 외주 개발 문의. 프로젝트 아이디어를 남겨주시면 내용을 확인한 뒤 기술 방향과 일정을 안내합니다.",
   keywords: [
     "프로젝트 문의",
     "AI 개발 문의",
@@ -76,7 +76,7 @@ export default function ContactPage() {
       />
       <Navbar />
       <main id="main-content" className="pt-16">
-        <Contact />
+        <Contact standalone />
       </main>
       <Footer />
     </div>

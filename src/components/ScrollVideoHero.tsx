@@ -41,7 +41,7 @@ export default function ScrollVideoHero({
 
     // Respect reduced-motion: leave the poster frame, skip the scroll binding.
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches) return;
+    if (reduced.matches || window.matchMedia("(max-width: 767px)").matches) return;
 
     let duration = 0;
     let frame = 0;
@@ -112,8 +112,8 @@ export default function ScrollVideoHero({
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-[280svh] bg-paper">
-      <div className="sticky top-0 flex h-svh w-full items-center overflow-hidden">
+    <section ref={sectionRef} className="relative bg-paper md:h-[180svh] motion-reduce:md:h-auto">
+      <div className="relative top-0 flex min-h-svh w-full items-center overflow-hidden md:sticky">
         {/* Full-bleed video. Kept at full opacity — the earlier 45% wash was
             too dim to read. Legibility comes from a scrim placed only behind
             the copy instead of dimming the whole frame.

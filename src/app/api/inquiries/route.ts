@@ -64,7 +64,7 @@ export async function POST(request: Request) {
     company,
     message,
     privacy_consent: true,
-    consent_version: "2026-07-18",
+    consent_version: "2026-12-21",
     source: "website",
     status: "new",
     user_agent: request.headers.get("user-agent")?.slice(0, 500) ?? null,

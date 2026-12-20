@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 import { getPublishedApps } from "@/server/apps";
 import { EDITORIAL_ARTICLES, EDITORIAL_REVISED } from "@/domain/board/editorial";
-import { ALL_DEVLOG_POSTS } from "@/domain/devlog/index";
+import { ALL_DEVLOG_POSTS, DEVLOG_REVISED, DEVLOG_APP_FOLDERS } from "@/domain/devlog/index";
 
 // Regenerate hourly so a newly published app appears without a redeploy.
 export const revalidate = 3600;
@@ -26,14 +26,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes.map((route) => ({
       url: `${siteUrl}${route.path}`,
+      ...(["", "/dev-log", "/ai-board", "/about", "/contact", "/privacy", "/apps"].includes(route.path)
+        ? { lastModified: new Date(`${DEVLOG_REVISED}T00:00:00+09:00`) } : {}),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
     ...apps.map((app) => ({
       url: `${siteUrl}/apps/${app.slug}`,
-      ...(app.updated_at || app.published_at
-        ? { lastModified: new Date(app.updated_at ?? app.published_at!) }
-        : {}),
+      ...(DEVLOG_APP_FOLDERS.some((folder) => folder.appSlug === app.slug)
+        ? { lastModified: new Date(Math.max(Date.parse(`${DEVLOG_REVISED}T00:00:00+09:00`), Date.parse(app.updated_at ?? app.published_at ?? "") || 0)) }
+        : app.updated_at || app.published_at ? { lastModified: new Date(app.updated_at ?? app.published_at!) } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
@@ -45,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...ALL_DEVLOG_POSTS.map((post) => ({
       url: `${siteUrl}/dev-log/${post.appSlug}/${post.slug}`,
-      lastModified: new Date(`${post.date}T00:00:00+09:00`),
+      lastModified: new Date(`${DEVLOG_REVISED}T00:00:00+09:00`),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
