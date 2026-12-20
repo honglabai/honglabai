@@ -42,7 +42,7 @@ const homeFaqJsonLd = {
       name: "기존 사내 시스템이나 데이터베이스에 AI 기능을 연동할 수 있나요?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "네, 가능합니다. 기존 REST API, PostgreSQL, MySQL 등 사내 데이터베이스 및 클라우드 인프라와 안전하게 연동되는 맞춤형 AI API 및 에이전트 시스템을 구축해 드립니다.",
+        text: "기존 REST API나 PostgreSQL·MySQL 데이터베이스의 접근 권한과 데이터 반출 기준을 먼저 확인합니다. 그 범위 안에서 조회만 필요한지, 승인 후 기록을 변경해야 하는지에 따라 연동 방식을 제안합니다.",
       },
     },
     {
