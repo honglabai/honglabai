@@ -4,7 +4,6 @@ export const dynamic = "force-static";
 export const revalidate = 86400;
 
 const ADS_TXT_CONTENT = `# HongLabAI Authorized Digital Sellers (ads.txt)
-# Google AdSense official authorization
 google.com, pub-8675047967209162, DIRECT, f08c47fec0942fa0
 `;
 

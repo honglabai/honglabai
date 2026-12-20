@@ -1,3 +1,5 @@
+import PublisherScript from "@/components/PublisherScript";
+import { CacheLab, RankLab } from "@/components/board/GuideLab";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,20 +60,25 @@ export default async function BoardPostPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-paper text-zinc-950">
+      <PublisherScript />
       <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <main id="main-content" className="mx-auto max-w-4xl px-6 pt-32 pb-20">
         <nav aria-label="현재 위치" className="mb-5 text-sm text-zinc-600">
           <Link href="/" className="underline underline-offset-4">홈</Link> / <Link href="/ai-board" className="underline underline-offset-4">AI 활용 기술 가이드</Link> / {post.topic}
         </nav>
-        <article className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10">
+        <article className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-10">
           <header className="border-b border-zinc-200 pb-6">
-            <h1 className="text-3xl leading-tight font-black tracking-tight sm:text-4xl">{post.title}</h1>
+            <h1 className="text-2xl leading-tight font-black tracking-tight sm:text-4xl">{post.title}</h1>
             <p className="mt-4 text-lg leading-7 text-zinc-700">{post.summary}</p>
             <p className="mt-5 text-sm text-zinc-600">
               <Link href="/about#editorial" className="font-semibold underline underline-offset-4">{EDITORIAL_AUTHOR}</Link>
+              {" · 처음 게시 "}<time dateTime={post.firstPublished}>{post.firstPublished}</time>
               {" · 수정 "}<time dateTime={EDITORIAL_REVISED}>{EDITORIAL_REVISED}</time>
             </p>
+            {(slug === "hybrid-search-rag-architecture" || slug === "semantic-caching-70-percent-cost-reduction") && (
+              <a className="mt-5 inline-block rounded-full bg-zinc-950 px-5 py-3 text-sm font-bold text-lime-200" href="#lab">입력값을 바꿔 직접 계산하기</a>
+            )}
           </header>
           {post.correction && <p className="mt-6 rounded-xl border border-lime-200 bg-lime-50 px-4 py-3 text-sm leading-6 text-zinc-800"><strong>정정 안내</strong>{" · "}{post.correction}</p>}
           {post.sections.map((section) => (
@@ -80,6 +87,8 @@ export default async function BoardPostPage({ params }: Props) {
               {section.paragraphs.map((paragraph) => <p key={paragraph} className="leading-7 text-zinc-700">{paragraph}</p>)}
             </section>
           ))}
+          {slug === "hybrid-search-rag-architecture" && <RankLab />}
+          {slug === "semantic-caching-70-percent-cost-reduction" && <CacheLab />}
           {post.example && (
             <section className="mt-8 space-y-3">
               <h2 className="text-xl font-bold sm:text-2xl">직접 실행해 보기</h2>

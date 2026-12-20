@@ -163,16 +163,6 @@ const websiteJsonLd = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko" className={orbitron.variable}>
-      <head>
-        <link rel="preload" as="image" href="/media/hero-poster.webp" fetchPriority="high" />
-        <link rel="alternate" type="application/rss+xml" title="HongLabAI RSS Feed" href="/rss.xml" />
-        {/* Google AdSense verification & Auto Ads script in <head> for crawler reliability */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8675047967209162"
-          crossOrigin="anonymous"
-        />
-      </head>
       <body className="overflow-x-hidden antialiased">
         <script
           type="application/ld+json"

@@ -26,7 +26,7 @@ function getLocalConsultationAnalysis(projectDescription: string): ConsultationR
 
   return {
     analysis:
-      "제안해주신 프로젝트는 반응형 모던 웹/앱 아키텍처와 직관적인 인터랙션 설계가 핵심입니다. 클라이언트 최적화와 안정적인 데이터 흐름을 기반으로 고품질 제품으로 구현 가능합니다.",
+      "기본 웹 구성과 입력한 키워드에 맞는 기술 후보입니다. 구현 가능성이나 비용을 판단한 결과는 아닙니다. 사용할 기기와 우선 필요한 기능을 문의에 함께 적어 주세요.",
     techStack: uniqueStack,
   };
 }

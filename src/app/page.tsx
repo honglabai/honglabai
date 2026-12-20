@@ -1,3 +1,4 @@
+import PublisherScript from "@/components/PublisherScript";
 import Link from "next/link";
 import Contact from "@/components/Contact";
 import Features from "@/components/Features";
@@ -49,7 +50,7 @@ const homeFaqJsonLd = {
       name: "개발 의뢰 및 견적 상담은 어떻게 신청하나요?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "웹사이트 상단의 '프로젝트 문의하기' 메뉴 또는 공식 이메일(honglabai@gmail.com)을 통해 프로젝트 개요를 남겨주시면 기술 타당성과 필요한 개발 범위를 검토해 안내해 드립니다.",
+        text: "웹사이트 상단의 '문의하기' 메뉴 또는 공식 이메일(honglabai@gmail.com)을 통해 프로젝트 개요를 남겨주시면 기술 타당성과 필요한 개발 범위를 검토해 안내해 드립니다.",
       },
     },
   ],
@@ -64,6 +65,8 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
       />
+      <link rel="preload" as="image" href="/media/hero-poster.webp" fetchPriority="high" />
+      <PublisherScript />
       <Navbar />
       <ScrollReveal />
       <main id="main-content">
@@ -80,7 +83,7 @@ export default async function HomePage() {
               </span>
             </>
           }
-          description="기획부터 설계, 개발, 배포까지 직접 만듭니다. 지금까지 만든 앱들이 실제로 운영되고 있습니다."
+          description="홍랩AI가 만든 앱을 써 보고, 앱 설계 노트와 AI 실습으로 구현 원리를 확인하세요."
           apps={portfolioApps}
         >
           <Link
@@ -93,10 +96,10 @@ export default async function HomePage() {
             </span>
           </Link>
           <Link
-            href="/contact"
+            href="/ai-board"
             className="inline-flex items-center justify-center rounded-full border border-zinc-300 bg-white/70 px-8 py-4 text-base font-bold text-zinc-900 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-zinc-950 active:scale-[0.98] sm:text-lg"
           >
-            프로젝트 문의하기
+            AI 기술 실습 보기
           </Link>
         </ScrollVideoHero>
 
@@ -115,7 +118,8 @@ export default async function HomePage() {
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-6">
-            <Link href="/dev-log" className="inline-block font-semibold text-lime-800 underline underline-offset-4">12개 앱 실제 개발 과정 (120편) 보기</Link>
+            <Link href="/apps" className="inline-block font-semibold text-lime-800 underline underline-offset-4">12개 앱의 첫 사용 실습 보기</Link>
+            <Link href="/dev-log" className="inline-block font-semibold text-lime-800 underline underline-offset-4">앱별 설계 노트와 점검 예시 보기</Link>
             <Link href="/ai-board" className="inline-block font-semibold text-lime-800 underline underline-offset-4">AI 활용 기술 가이드 보기</Link>
           </div>
         </section>

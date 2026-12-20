@@ -5,9 +5,9 @@ import DevLogBoardClient from "@/components/devlog/DevLogBoardClient";
 import { ALL_DEVLOG_POSTS, DEVLOG_APP_FOLDERS } from "@/domain/devlog/index";
 
 export const metadata: Metadata = {
-  title: "앱 개발 과정 게시판",
+  title: "앱 설계 노트",
   description:
-    "홍랩에이아이가 직접 제작한 12개 앱의 실제 화면 이미지와 기획·아키텍처·핵심 구현·최적화·출시 전 과정을 120개 상세 개발 기록으로 공개합니다.",
+    "쿠폰 만료일, 한글 입력, 스도쿠 힌트 등 12개 앱의 문제를 설계 선택과 점검 예시로 살펴봅니다. 앱과 기술 주제로 찾아보세요.",
   alternates: { canonical: "/dev-log" },
 };
 
@@ -22,8 +22,11 @@ export default async function DevLogPage({ searchParams }: DevLogPageProps) {
       <Navbar />
       <main id="main-content">
         <DevLogBoardClient
+          key={params?.app ?? "all"}
           folders={DEVLOG_APP_FOLDERS}
-          posts={ALL_DEVLOG_POSTS}
+          posts={ALL_DEVLOG_POSTS.map(({ id, slug, appSlug, title, summary, stage, stepNumber, tags }) => ({
+            id, slug, appSlug, title, summary, stage, stepNumber, tags,
+          }))}
           initialAppSlug={params?.app}
         />
       </main>

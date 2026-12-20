@@ -1,3 +1,4 @@
+import PublisherScript from "@/components/PublisherScript";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,6 +19,7 @@ type FirstUseGuide = {
   intro: string;
   steps: string[];
   practice: { title: string; instructions: string; example: string; result: string };
+  note?: string;
 };
 
 const firstUseGuides = new Map<string, FirstUseGuide>([
@@ -75,6 +77,175 @@ const firstUseGuides = new Map<string, FirstUseGuide>([
       },
     },
   ],
+  [
+    "couponz",
+    {
+      title: "먼저 써야 할 쿠폰 찾기",
+      intro: "쿠폰 두 장을 만료일이 늦은 것부터 등록해 보세요. 등록 순서와 사용 순서가 어떻게 다른지 알 수 있어요.",
+      steps: [
+        "하단의 ‘등록’에서 ‘직접 입력’을 고르세요. 연습할 때는 실제 바코드 사진 대신 가상의 상품명과 코드를 쓰세요.",
+        "첫 쿠폰의 만료일을 오늘부터 7일 뒤로 정해 저장하세요. 두 번째 쿠폰은 내일 만료되도록 등록하세요.",
+        "‘홈’의 ‘전체 쿠폰’에서 두 항목의 날짜와 순서를 비교하세요.",
+      ],
+      practice: {
+        title: "연습: 빵과 차 중 먼저 쓸 쿠폰 고르기",
+        instructions: "아래 두 장을 차례로 입력한 뒤, 내일 매장에 간다면 어떤 쿠폰을 먼저 꺼낼지 정해 보세요.",
+        example: "연습용 빵 · 가상 코드 00000001 · 7일 뒤 만료\n연습용 차 · 가상 코드 00000002 · 내일 만료",
+        result: "나중에 등록한 차 쿠폰이 빵 쿠폰보다 먼저 보이면 만료일 순서가 맞습니다. 반대라면 두 날짜의 연도와 월부터 확인하세요.",
+      },
+      note: "연습용 코드는 결제에 쓸 수 없어요. 실제 쿠폰은 자동 판독한 번호와 유효기간을 원본과 대조하고, 사용 가능 여부는 발행처에서 확인하세요.",
+    },
+  ],
+  [
+    "mbtitarot",
+    {
+      title: "오늘의 카드에서 실천할 일 하나 찾기",
+      intro: "막연한 조언을 오늘 직접 해 볼 수 있는 작은 행동으로 바꿔 보세요.",
+      steps: [
+        "‘오늘운세’에서 MBTI를 알면 ‘유형 선택’, 잘 모르면 ‘몰라도 시작’을 고르세요.",
+        "‘오늘의 무료 운세 보기’로 한 장의 카드와 조언을 살펴보세요. 읽는 방식만 익히려면 ‘결과 예시 보기’를 이용해도 됩니다.",
+        "마음에 남는 표현 하나를 골라 언제, 무엇을 해 볼지 별도 메모에 적으세요.",
+      ],
+      practice: {
+        title: "연습: 조언을 한 문장으로 바꾸기",
+        instructions: "아래는 실제 운세 결과가 아닌 가상 예시입니다. 같은 방식으로 내 카드의 조언을 바꿔 보세요.",
+        example: "조언: 대화에 여유를 두기\n오늘 할 일: 점심 대화에서 내 의견을 말하기 전에 상대의 말을 한 번 요약해 보기",
+        result: "저녁에 메모를 다시 읽고 실천했는지 답할 수 있으면 충분히 구체적입니다. 어렵다면 ‘다음 대화에서 질문 하나 하기’처럼 범위를 줄이세요.",
+      },
+      note: "타로와 MBTI 해석은 오락과 자기 성찰을 위한 참고 자료입니다. 미래를 예측하거나 심리 상태를 진단하지 않으며, 투자·대출 같은 금전 결정의 근거로 삼지 마세요.",
+    },
+  ],
+  [
+    "miliyday",
+    {
+      title: "전역일까지 남은 날과 복무율 구분하기",
+      intro: "전역 디데이는 남은 날짜를, 복무율은 전체 기간 중 이미 지난 비율을 보여 줍니다. 두 숫자를 따로 읽어 보세요.",
+      steps: [
+        "처음이라면 ‘로그인 없이 비회원으로 체험하기’를 선택하세요. 실명이나 소속 부대 정보는 연습에 쓰지 마세요.",
+        "연습용으로 군별은 육군, 입대일은 오늘 기준 30일 전으로 설정해 보세요.",
+        "전역 예정일과 남은 일수를 나란히 적고, 복무율이 지난 기간을 나타내는지 확인하세요. 진급 디데이는 전역 디데이와 따로 읽으세요.",
+      ],
+      practice: {
+        title: "연습: 전체 기간의 얼마가 지났을까요?",
+        instructions: "먼저 계산하기 쉽게 줄인 가상의 기간으로 풀어 보세요. 아래 숫자는 실제 군별 복무 기간이나 앱에 입력할 값이 아닙니다.",
+        example: "전체 100일 중 30일 경과\n남은 일수 = 전체 일수 − 지난 일수\n복무율 = 지난 일수 ÷ 전체 일수 × 100",
+        result: "남은 기간은 70일, 복무율은 30%입니다. 앱에서도 하루가 더 지나면 남은 일수는 줄고 복무율은 높아지는 방향으로 읽으면 됩니다.",
+      },
+      note: "표시된 날짜와 비율은 입력값에 따른 참고치입니다. 실제 전역·진급·휴가 일정은 소속 부대나 병무청의 공식 안내를 따르세요. 급여와 적금 조건은 담당 기관과 금융기관에 확인하세요.",
+    },
+  ],
+  [
+    "network-crm",
+    {
+      title: "만남 메모에서 다음 약속 확인하기",
+      intro: "가입 없이 체험할 수 있는 입력란에서 AI가 대화 상대와 내가 맡은 일을 잘 구분하는지 확인해 보세요.",
+      steps: [
+        "첫 화면의 예시 입력란에서 기존 문장을 읽어 보세요. 입력 내용은 처리를 위해 OpenAI로 전송되므로 실제 명함이나 연락처 대신 가상 메모를 사용하세요.",
+        "누구를 만났는지, 누가 무엇을 언제까지 하기로 했는지를 한 문장씩 적고 ‘AI로 정리해보기’를 누르세요.",
+        "정리된 내용과 원문을 대조하세요. 특히 할 일을 맡은 사람과 기한이 서로 바뀌거나 빠지지 않았는지 살펴보세요.",
+      ],
+      practice: {
+        title: "연습: 자료를 보낼 사람 구분하기",
+        instructions: "아래 가상 메모를 입력하고, 결과를 보기 전에 내가 해야 할 일을 먼저 한 줄로 적어 보세요.",
+        example: "가상 독서 모임에서 달빛서가의 나예시 편집자를 만났다. 나예시 편집자가 추천 도서 목록을 요청했다. 내가 금요일까지 목록을 보내기로 했다.",
+        result: "연락 상대는 나예시 편집자이고, 목록을 보낼 사람은 나입니다. 금요일까지 보낼 자료가 ‘추천 도서 목록’인지도 확인하세요. 특정 날짜를 정하지 않았으므로 날짜가 표시되면 원문과 다시 대조하세요.",
+      },
+      note: "체험 결과는 저장되지 않습니다. AI가 추정한 직함·소속·기한은 사실과 다를 수 있으니 실제 연락 전에는 원래 메모를 확인하세요.",
+    },
+  ],
+  [
+    "pxguide",
+    {
+      title: "할인 상품과 온라인 묶음 상품의 단가 비교하기",
+      intro: "할인율이 높아도 묶음 수량이나 배송비가 다르면 실제로 더 비쌀 수 있어요. 한 개를 사는 데 드는 비용을 같은 기준으로 비교해 보세요.",
+      steps: [
+        "‘월별 할인 전체 보기’에서 행사 연월을 확인하고 관심 있는 상품의 기존가와 할인가를 적으세요.",
+        "‘전체 상품 보기’에서 같은 제품을 찾아 이름뿐 아니라 용량과 개수도 맞는지 확인하세요. 할인 전 가격과 온라인 비교가는 서로 다른 기준입니다.",
+        "온라인 상품은 묶음 가격에 배송비를 더한 뒤 개수로 나누세요. 용량이 다르면 같은 무게나 부피를 기준으로 다시 계산하세요.",
+      ],
+      practice: {
+        title: "연습: 같은 용량의 과자 세 봉지 비교하기",
+        instructions: "실제 판매가가 아닌 아래 가상 가격으로 세 봉지를 살 때의 총액과 한 봉지당 가격을 구해 보세요.",
+        example: "PX: 한 봉지 900원\n온라인: 세 봉지 2,400원 + 배송비 600원",
+        result: "PX는 세 봉지에 2,700원, 온라인은 3,000원입니다. 배송비를 포함하면 온라인은 한 봉지에 1,000원으로 PX보다 100원 비쌉니다. 배송비가 없다면 반대로 온라인이 한 봉지에 100원 저렴합니다.",
+      },
+      note: "등록된 가격은 현재 최저가나 재고를 보장하지 않습니다. 구매 전 해당 매장의 행사 기간·재고·판매가와 온라인 결제 총액을 확인하세요.",
+    },
+  ],
+  [
+    "pagol",
+    {
+      title: "두 사람의 첫 두 홀 타수 기록하기",
+      intro: "동반자와 합계가 같아도 홀마다 기록은 다를 수 있어요. 두 홀만 입력해 누가 어느 홀에서 몇 타를 쳤는지 확인해 보세요.",
+      steps: [
+        "시작 화면이 보이면 ‘시작하기’를 누른 뒤 홈에서 ‘점수 기록 시작’을 여세요.",
+        "‘함께 치는 인원’은 ‘2명’, ‘오늘 기록할 홀 수’는 ‘9홀’을 고르세요. 이름을 입력하지 않아도 ‘바로 시작’으로 진행할 수 있어요.",
+        "첫 홀에서 두 사람의 타수를 각각 입력하고 순서를 확인하세요. 다음 홀에서도 같은 순서로 점수를 기록하세요.",
+      ],
+      practice: {
+        title: "연습: 같은 합계, 다른 홀별 기록",
+        instructions: "아래는 가상의 경기입니다. 첫 번째 사람부터 차례로 입력하고 두 홀의 합계를 손으로 더해 보세요.",
+        example: "1번 홀: 첫 번째 사람 3타, 두 번째 사람 4타\n2번 홀: 첫 번째 사람 5타, 두 번째 사람 4타",
+        result: "두 사람 모두 8타입니다. 첫 번째 사람은 3타와 5타, 두 번째 사람은 두 번 모두 4타여야 합니다. 합계만 보면 사람을 바꿔 입력한 실수를 놓칠 수 있어요.",
+      },
+      note: "기록은 이용한 기기에 저장됩니다. 실제 경기와 연습 기록을 구분하고, 기기를 바꾸기 전에는 ‘설정’에서 백업을 확인하세요.",
+    },
+  ],
+  [
+    "merge-bistro",
+    {
+      title: "첫 주문에 맞춰 재료 합치기",
+      intro: "‘바로 시작’을 누르고 보드 위의 주문 하나를 골라 보세요.",
+      steps: [
+        "주문에 적힌 이름과 레벨을 확인하고 보드에서 똑같은 아이템 두 개를 찾으세요.",
+        "하나를 다른 하나 위로 끌어 합치세요. 주문과 일치하고 ‘납품’이 보이면 그 버튼을 누르세요.",
+      ],
+      practice: {
+        title: "연습: 한 쌍만 합치기",
+        instructions: "먼저 한 번만 합치고 결과를 주문과 대조하세요.",
+        example: "예: ‘유기농 밀가루’가 두 개 있다면 서로 합쳐 보세요.",
+        result: "두 아이템이 한 단계 높은 아이템 하나로 바뀌는지 확인하세요.",
+      },
+      note: "예시 재료가 없으면 현재 보드에서 합칠 수 있는 다른 한 쌍을 고르세요.",
+    },
+  ],
+  [
+    "last-trench",
+    {
+      title: "첫 출격 전 조작법 익히기",
+      intro: "웹 버전 첫 화면의 ‘작전지침 및 조작법’에서 시점과 조준 방법을 확인하세요.",
+      steps: [
+        "메뉴로 돌아와 ‘전투 출격’을 선택하세요.",
+        "플레이 화면에서 조준점과 남은 탄약 표시를 찾아보세요.",
+      ],
+      practice: {
+        title: "연습: 화면 표시 읽기",
+        instructions: "게임 안에서 한 번 사격한 뒤 탄약 표시를 비교하세요.",
+        example: "사격 전 남은 탄약 확인 → 한 번 사격 → 남은 탄약 다시 확인",
+        result: "탄약 수가 줄어드는 위치를 찾았다면 다음에는 시선을 짧게 옮겨 잔량을 확인해 보세요.",
+      },
+      note: "PC와 모바일은 조작 방식이 다릅니다. 사용 중인 기기의 게임 내 안내를 따르세요.",
+    },
+  ],
+  [
+    "maeumgongdeok",
+    {
+      title: "한 구절을 읽고 다시 찾기",
+      intro: "짧은 문장 하나를 읽고, 낭독으로 다시 들은 뒤, 나중에 돌아볼 수 있도록 표시해 보세요.",
+      steps: [
+        "하단 ‘스크롤’에서 한 문장을 골라 조용히 읽으세요. ‘이전’과 ‘다음’으로 다른 구절도 살펴볼 수 있어요.",
+        "‘낭독’으로 들으면서 처음 읽을 때 지나쳤던 단어를 찾아보세요. ‘해설·원문 공부’에서 그 표현이 쓰인 맥락을 확인하세요.",
+        "다시 읽고 싶은 구절에 ‘찜’을 누른 뒤 ‘서재’의 ‘찜한 구절’에서 같은 문장을 찾아보세요.",
+      ],
+      practice: {
+        title: "연습: 구절과 내 생각 구분하기",
+        instructions: "고른 문장의 출처와 기억할 단어를 적고, 그 단어에서 떠오른 내 생각을 별도 줄에 써 보세요.",
+        example: "기록 예시: 여래장경 · 불교대전 1쪽 / 보물\n내 생각: 오늘 이미 갖고 있는 것 중 고마운 일 하나를 적어 보자.",
+        result: "‘찜한 구절’에서 다시 연 문장의 출처와 단어가 메모와 맞는지 확인하세요. 내 생각을 가리고 원문을 다시 읽으면 처음과 다르게 느껴지는 표현을 찾을 수 있어요.",
+      },
+      note: "예시의 ‘내 생각’은 경전 원문이나 앱의 해설이 아닙니다. 구절을 인용할 때는 원문과 출처를 따로 확인하세요.",
+    },
+  ],
 ]);
 
 export async function generateMetadata({ params }: AppDetailPageProps): Promise<Metadata> {
@@ -84,7 +255,7 @@ export async function generateMetadata({ params }: AppDetailPageProps): Promise<
   if (!app) return { title: "앱을 찾을 수 없습니다", robots: { index: false, follow: false } };
 
   const siteUrl = getSiteUrl();
-  const title = `${app.seo_title || app.name} | HongLabAI 앱 포트폴리오`;
+  const title = app.seo_title || app.name;
   const description = app.seo_description || app.summary || app.tagline;
   const images = app.hero_image_url ? [{ url: app.hero_image_url, alt: app.image_alt }] : undefined;
 
@@ -135,8 +306,6 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
   const firstUseGuide = firstUseGuides.get(app.slug);
   const devLogPosts = getDevLogPostsByApp(app.slug);
 
-  // SoftwareApplication markup so each portfolio entry can surface as a rich
-  // result rather than a generic page.
   const appJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -151,11 +320,6 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
       "@type": "Organization",
       name: "HongLabAI",
       url: siteUrl,
-    },
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "KRW",
     },
   };
 
@@ -194,6 +358,7 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
+      <PublisherScript />
       <Navbar />
       <main id="main-content" className="px-6 pt-36 pb-24">
         <article className="container mx-auto max-w-4xl">
@@ -289,6 +454,11 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
                     <p className="mt-3 leading-relaxed text-zinc-700">
                       <strong>결과 확인:</strong> {firstUseGuide.practice.result}
                     </p>
+                    {firstUseGuide.note ? (
+                      <p className="mt-3 border-t border-zinc-200 pt-3 text-sm leading-relaxed text-zinc-600">
+                        <strong>참고:</strong> {firstUseGuide.note}
+                      </p>
+                    ) : null}
                   </div>
                 </section>
               ) : null}
@@ -301,10 +471,10 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h2 id="app-devlog-title" className="text-2xl font-black md:text-3xl">
-                        실제 개발 과정 ({devLogPosts.length}단계 아카이브)
+                        앱 설계 노트 ({devLogPosts.length}편)
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                        기획, 핵심 아키텍처 구현, UI/UX 개선, 최적화 및 출시까지 {app.name}의 제작 전 과정을 기록했습니다.
+                        {app.name}의 주요 기능을 중심으로 설계와 구현 원리를 설명하고, 동작을 점검하는 예시를 소개합니다.
                       </p>
                     </div>
                     <Link

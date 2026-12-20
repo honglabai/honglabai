@@ -175,7 +175,10 @@ export default function AboutPage() {
                 HongLabAI 기술 콘텐츠 편집 기준
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                게시한 글에서 사실과 예시를 구분합니다. 오류를 발견하셨다면 문의 페이지로 글 주소와 확인한 내용을 알려주세요.
+                글의 작성·수정 주체는 HongLabAI입니다. 기술 문서의 정리와 예제 작성에는 생성형 AI를 활용합니다. 예시와 측정 결과를 구분하고, 독자가 확인할 수 있는 입력과 판단 기준을 함께 적습니다. 오류는 <Link href="/contact" className="text-accent underline">문의 페이지</Link>로 글 주소와 함께 알려주세요.
+              </p>
+              <p className="mt-3 text-sm leading-6 text-zinc-300">
+                <strong>2026. 12. 21. 수정</strong> · 앱 설계 노트의 측정 조건이 없는 성능 수치와 보장 표현을 정리하고, 결과 보고 대신 직접 해 볼 수 있는 점검 예시를 실었습니다. 공용 홍보 이미지는 개별 기능의 증빙으로 쓰지 않습니다.
               </p>
             </div>
 

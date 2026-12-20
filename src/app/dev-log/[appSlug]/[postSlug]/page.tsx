@@ -1,3 +1,4 @@
+import PublisherScript from "@/components/PublisherScript";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import {
   ALL_DEVLOG_POSTS,
   DEVLOG_APP_FOLDERS,
+  DEVLOG_REVISED,
   getDevLogAppFolder,
   getDevLogPost,
   getDevLogPostsByApp,
@@ -39,6 +41,11 @@ export async function generateMetadata({
     title: `[${folder.shortName} STEP ${String(post.stepNumber).padStart(2, "0")}] ${post.title}`,
     description: post.summary,
     alternates: { canonical: `/dev-log/${post.appSlug}/${post.slug}` },
+    openGraph: {
+      type: "article", locale: "ko_KR", title: post.title, description: post.summary,
+      url: `/dev-log/${post.appSlug}/${post.slug}`, images: [post.heroImage],
+      modifiedTime: `${DEVLOG_REVISED}T00:00:00+09:00`,
+    },
   };
 }
 
@@ -56,6 +63,7 @@ export default async function DevLogPostDetailPage({
   }
 
   const siblingPosts = getDevLogPostsByApp(appSlug);
+  const sharedCover = post.heroImage === folder.coverImage || siblingPosts.filter((item) => item.heroImage === post.heroImage).length > 1;
   const currentIdx = siblingPosts.findIndex((p) => p.slug === post.slug);
   const prevPost = currentIdx > 0 ? siblingPosts[currentIdx - 1] : null;
   const nextPost =
@@ -72,13 +80,12 @@ export default async function DevLogPostDetailPage({
     description: post.summary,
     image: `${siteUrl}${post.heroImage}`,
     datePublished: `${post.date}T00:00:00+09:00`,
-    dateModified: `${post.date}T00:00:00+09:00`,
+    dateModified: `${DEVLOG_REVISED}T00:00:00+09:00`,
     inLanguage: "ko-KR",
     mainEntityOfPage: articleUrl,
     author: {
-      "@type": "Person",
-      name: "홍은선",
-      jobTitle: "Founder & Lead AI Engineer",
+      "@type": "Organization",
+      name: "HongLabAI",
       url: `${siteUrl}/about`,
     },
     publisher: {
@@ -98,7 +105,7 @@ export default async function DevLogPostDetailPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "홈", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: "개발 과정", item: `${siteUrl}/dev-log` },
+      { "@type": "ListItem", position: 2, name: "앱 설계 노트", item: `${siteUrl}/dev-log` },
       { "@type": "ListItem", position: 3, name: folder.name, item: `${siteUrl}/dev-log?app=${folder.appSlug}` },
       { "@type": "ListItem", position: 4, name: post.title, item: articleUrl },
     ],
@@ -114,12 +121,13 @@ export default async function DevLogPostDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      <PublisherScript />
       <Navbar />
       <main id="main-content" className="mx-auto max-w-7xl px-4 sm:px-6 pt-28 pb-24">
         {/* Breadcrumb */}
         <nav aria-label="경로" className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-zinc-500">
           <Link href="/dev-log" className="hover:text-zinc-950">
-            개발 과정
+            앱 설계 노트
           </Link>
           <span>/</span>
           <Link
@@ -136,7 +144,7 @@ export default async function DevLogPostDetailPage({
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Sticky Sidebar: Current App's 10 Steps + Other 11 App Folders */}
-          <aside className="order-2 lg:order-1 lg:col-span-4 xl:col-span-3 space-y-4 lg:sticky lg:top-24">
+          <aside className="order-2 lg:order-1 lg:col-span-4 xl:col-span-3 space-y-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
             <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
               <div className="mb-3 flex items-center justify-between border-b border-zinc-100 pb-2.5">
                 <Link
@@ -180,7 +188,7 @@ export default async function DevLogPostDetailPage({
 
             <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
               <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
-                다른 앱 개발 폴더 ({DEVLOG_APP_FOLDERS.length}개)
+                앱별 설계 노트 ({DEVLOG_APP_FOLDERS.length}개)
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {DEVLOG_APP_FOLDERS.map((f) => (
@@ -201,18 +209,18 @@ export default async function DevLogPostDetailPage({
           </aside>
 
           {/* Right Main Article */}
-          <article className="order-1 lg:order-2 lg:col-span-8 xl:col-span-9 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10 shadow-sm">
+          <article className="order-1 min-w-0 lg:order-2 lg:col-span-8 xl:col-span-9 rounded-3xl border border-zinc-200 bg-white p-5 sm:p-10 shadow-sm">
             {/* Article Header */}
             <header className="border-b border-zinc-100 pb-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-zinc-950 px-3 py-1 font-mono text-xs font-bold text-accent">
-                  STEP {String(post.stepNumber).padStart(2, "0")} / 10
+                  STEP {String(post.stepNumber).padStart(2, "0")} / {siblingPosts.length}
                 </span>
                 <span className="rounded-full bg-lime-100 px-3 py-1 text-xs font-bold text-lime-900">
                   {post.stage}
                 </span>
                 <span className="text-xs text-zinc-500">
-                  {post.date} · 읽기 약 {post.readTime}
+                  HongLabAI · 기록 {post.date} · 수정 <time dateTime={DEVLOG_REVISED}>{DEVLOG_REVISED}</time>
                 </span>
               </div>
 
@@ -246,29 +254,17 @@ export default async function DevLogPostDetailPage({
               </div>
             </header>
 
-            {/* Real App Image Figure */}
-            <figure className="my-8 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50">
-              <div className="relative mx-auto flex justify-center bg-zinc-950/5 p-3 sm:p-5">
-                <Image
-                  src={post.heroImage}
-                  alt={post.imageCaption}
-                  width={900}
-                  height={900}
-                  unoptimized={true}
-                  className="max-h-[540px] w-auto rounded-xl object-contain shadow-md"
-                  style={{ imageRendering: "-webkit-optimize-contrast" }}
-                />
-              </div>
-              <figcaption className="border-t border-zinc-200 bg-white px-4 py-2.5 text-center text-xs font-medium text-zinc-600">
-                {post.imageCaption}
-              </figcaption>
-            </figure>
+            <nav aria-label="본문 바로가기" className="my-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-lime-800 underline underline-offset-4">
+              <a href="#design">설계 선택</a>
+              <a href="#check">직접 점검하기</a>
+              <Link href={`/apps/${post.appSlug}#quick-start`}>{folder.shortName} 사용법</Link>
+            </nav>
 
             {/* Section 1: Problem */}
             <section className="space-y-3">
               <h2 className="text-lg font-extrabold text-zinc-950 flex items-center gap-2">
                 <span className="inline-block h-5 w-1.5 rounded-full bg-amber-500" />
-                1. 배경 및 해결해야 할 과제
+                해결할 문제
               </h2>
               <p className="rounded-2xl border border-amber-200/70 bg-amber-50/50 p-5 text-sm sm:text-base leading-7 text-zinc-800">
                 {post.problem}
@@ -276,10 +272,10 @@ export default async function DevLogPostDetailPage({
             </section>
 
             {/* Section 2: Approach */}
-            <section className="mt-8 space-y-3">
+            <section id="design" className="mt-8 space-y-3">
               <h2 className="text-lg font-extrabold text-zinc-950 flex items-center gap-2">
                 <span className="inline-block h-5 w-1.5 rounded-full bg-lime-600" />
-                2. 설계 및 구현 과정
+                설계 선택과 이유
               </h2>
               <div className="space-y-4 text-sm sm:text-base leading-7 text-zinc-700">
                 {post.approach.map((paragraph, i) => (
@@ -292,7 +288,7 @@ export default async function DevLogPostDetailPage({
             <section className="mt-8 space-y-3">
               <h2 className="text-lg font-extrabold text-zinc-950 flex items-center gap-2">
                 <span className="inline-block h-5 w-1.5 rounded-full bg-zinc-950" />
-                3. 세부 구현 내역
+                구현할 때 확인할 항목
               </h2>
               <ul className="space-y-2.5 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-5">
                 {post.implementationDetails.map((detail, i) => (
@@ -310,42 +306,37 @@ export default async function DevLogPostDetailPage({
             {post.codeSnippet && (
               <section className="mt-8 space-y-2.5">
                 <h2 className="text-base font-extrabold text-zinc-950">
-                  핵심 구현 코드 · {post.codeSnippet.title}
+                  설명용 코드 · {post.codeSnippet.title}
                 </h2>
-                <pre className="overflow-x-auto rounded-2xl bg-zinc-950 p-5 text-xs sm:text-sm leading-relaxed text-lime-200">
+                <pre className="overflow-x-auto whitespace-pre-wrap wrap-anywhere rounded-2xl bg-zinc-950 p-5 text-xs sm:text-sm leading-relaxed text-lime-200">
                   <code>{post.codeSnippet.code}</code>
                 </pre>
               </section>
             )}
 
-            {/* Section 4: Outcome */}
-            <section className="mt-8 space-y-3">
+            {!sharedCover && (
+              <figure className="my-8 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50">
+                <Image src={post.heroImage} alt={post.imageCaption} width={900} height={900} unoptimized className="mx-auto h-auto max-h-[460px] w-auto object-contain" />
+                <figcaption className="border-t border-zinc-200 bg-white px-4 py-2.5 text-center text-sm text-zinc-600">{post.imageCaption}</figcaption>
+              </figure>
+            )}
+            <section id="check" className="mt-8 space-y-3">
               <h2 className="text-lg font-extrabold text-zinc-950 flex items-center gap-2">
                 <span className="inline-block h-5 w-1.5 rounded-full bg-emerald-600" />
-                4. 검증 결과 및 성과
+                직접 점검하기
               </h2>
               <p className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 text-sm sm:text-base leading-7 font-medium text-emerald-950">
                 {post.outcome}
               </p>
             </section>
 
-            {/* Author & Editorial Trust Box (E-E-A-T) */}
-            <aside className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
-              <div>
-                <p className="text-xs font-bold text-zinc-500">작성 및 기술 검수</p>
-                <p className="mt-1 text-sm font-bold text-zinc-950">
-                  홍은선 · HongLabAI 대표 / Lead AI Engineer
-                </p>
-                <p className="mt-1 text-xs text-zinc-600">
-                  실제 운영 중인 {folder.name}의 설계·구현·배포 경험을 바탕으로 직접 기록한 1차 엔지니어링 문서입니다.
-                </p>
+            <aside className="mt-8 rounded-2xl border border-zinc-200 p-5 text-sm leading-6 text-zinc-700">
+              <strong>이 글의 범위</strong>
+              <p className="mt-1">{folder.shortName}을 사례로 든 설계 노트입니다. 점검 예시는 기대 동작을 설명하며, 기기별 성능 측정이나 출시 버전의 시험 결과를 뜻하지 않습니다.</p>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-semibold text-lime-800 underline underline-offset-4">
+                <Link href="/about#editorial">편집·수정 내역</Link>
+                <Link href="/contact">오류 제보</Link>
               </div>
-              <Link
-                href="/about#editorial"
-                className="shrink-0 rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-bold text-zinc-800 hover:border-zinc-950 transition"
-              >
-                콘텐츠 편집 기준
-              </Link>
             </aside>
 
             {/* Prev / Next Step Navigation */}
@@ -383,9 +374,9 @@ export default async function DevLogPostDetailPage({
                   href={`/dev-log?app=${folder.appSlug}`}
                   className="rounded-2xl border border-lime-300 bg-lime-50 p-4 text-right transition hover:bg-lime-100"
                 >
-                  <p className="text-[11px] font-bold text-lime-800">폴더 완독 완료 🎉</p>
+                  <p className="text-[11px] font-bold text-lime-800">시리즈 마지막 글</p>
                   <p className="mt-1 text-sm font-bold text-zinc-950">
-                    {folder.shortName} 전체 개발 과정 목록으로 →
+                    {folder.shortName} 설계 노트 목록으로 →
                   </p>
                 </Link>
               )}

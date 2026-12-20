@@ -6,6 +6,8 @@ import { DEVLOG_POSTS_PART4 } from "./data-part4";
 
 export type { DevLogAppFolder, DevLogPost, DevLogStage };
 
+export const DEVLOG_REVISED = "2026-12-21";
+
 export const DEVLOG_STAGES: DevLogStage[] = [
   "기획·설계",
   "핵심 구현",
@@ -24,7 +26,7 @@ export const DEVLOG_APP_FOLDERS: DevLogAppFolder[] = [
     coverImage: "/uploads/couponz-portfolio.webp",
     liveUrl: "https://cupons-seven.vercel.app",
     stack: ["Next.js", "TypeScript", "IndexedDB", "Web Crypto", "PWA"],
-    summary: "쿠폰·기프티콘을 만료일 순으로 관리하고 오프라인에서도 즉시 제시하는 로컬 우선 암호화 지갑",
+    summary: "쿠폰·기프티콘을 만료일 순으로 관리하고 바코드를 매장에서 제시하는 로컬 우선 지갑",
   },
   {
     appSlug: "korean-crossword-puzzle",
@@ -35,7 +37,7 @@ export const DEVLOG_APP_FOLDERS: DevLogAppFolder[] = [
     coverImage: "/uploads/korean-crossword-portfolio.webp",
     liveUrl: "https://korean-crossword-puzzle.vercel.app",
     stack: ["React", "TypeScript", "Unicode IME", "Vite", "Tailwind CSS"],
-    summary: "한국어 8대 지식 영역 240개 보드와 2,480개 어휘, 전용 자모음 키패드를 갖춘 십자말풀이 웹앱",
+    summary: "한국어 8개 지식 분야의 낱말과 한글 입력을 지원하는 십자말풀이 웹앱",
   },
   {
     appSlug: "my-love-sudoku",
@@ -46,7 +48,7 @@ export const DEVLOG_APP_FOLDERS: DevLogAppFolder[] = [
     coverImage: "/uploads/my-love-sudoku-portfolio.webp",
     liveUrl: "https://my-love-sudoku.vercel.app",
     stack: ["React", "TypeScript", "Bitmask Solver", "Web Audio", "PWA"],
-    summary: "5개 월드 50개 스테이지와 100% 유일해 검증 솔버, 논리 추론 힌트를 갖춘 수묵화 RPG 스도쿠",
+    summary: "5개 월드 50개 스테이지와 유일해를 확인하는 솔버, 논리 추론 힌트를 갖춘 수묵화 RPG 스도쿠",
   },
   {
     appSlug: "mbtitarot",
@@ -57,7 +59,7 @@ export const DEVLOG_APP_FOLDERS: DevLogAppFolder[] = [
     coverImage: "/uploads/mbti-tarot-portfolio.webp",
     liveUrl: "https://mbtitarot.co.kr",
     stack: ["Next.js", "TypeScript", "CSS 3D Flip", "Structured LLM", "SEO"],
-    summary: "16가지 MBTI 인지 기능과 78장 타로 상징을 결합한 맞춤형 인터랙티브 타로 상담 서비스",
+    summary: "16가지 MBTI 인지 기능과 78장 타로 상징을 결합한 오락용 카드 리딩 서비스",
   },
   {
     appSlug: "miliyday",
@@ -90,7 +92,7 @@ export const DEVLOG_APP_FOLDERS: DevLogAppFolder[] = [
     coverImage: "/uploads/pxguide-portfolio.webp",
     liveUrl: "https://pxguide.zeromorow.chatgpt.site",
     stack: ["React", "TypeScript", "Price Compare", "PWA", "Android"],
-    summary: "국군복지단 PX 월별 할인, 시중가 최저가 비교, 영외 PX 위치 검색 및 장바구니 공유 가이드",
+    summary: "국군복지단 PX 월별 할인, 시중 가격 비교, 영외 PX 위치 검색 및 장바구니 공유 가이드",
   },
   {
     appSlug: "pagol",
@@ -101,7 +103,7 @@ export const DEVLOG_APP_FOLDERS: DevLogAppFolder[] = [
     coverImage: "/uploads/pagol-portfolio.webp",
     liveUrl: "https://pagol.zeromorow.chatgpt.site",
     stack: ["React", "TypeScript", "Senior UX", "Offline PWA", "Android"],
-    summary: "가입 없이 3초 만에 시작하는 큰 글씨·큰 버튼 1~4인 시니어 친화 파크골프 디지털 스코어카드",
+    summary: "가입 없이 큰 글씨·큰 버튼 1~4인 시니어 친화 파크골프 디지털 스코어카드",
   },
   {
     appSlug: "cuenote",
@@ -111,8 +113,8 @@ export const DEVLOG_APP_FOLDERS: DevLogAppFolder[] = [
     icon: "🎬",
     coverImage: "/uploads/cuenote-portfolio.webp",
     liveUrl: "https://cuenote.zeromorow.chatgpt.site",
-    stack: ["React", "TypeScript", "60fps rAF", "Wake Lock", "Mirror Mode"],
-    summary: "60fps 무끊김 자동 스크롤과 하프미러 좌우 반전을 지원하는 무설치 발표·촬영용 웹 텔레프롬프터",
+    stack: ["React", "TypeScript", "requestAnimationFrame", "Wake Lock", "Mirror Mode"],
+    summary: "속도를 조절하는 자동 스크롤과 하프미러 좌우 반전을 지원하는 무설치 발표·촬영용 웹 텔레프롬프터",
   },
   {
     appSlug: "merge-bistro",
