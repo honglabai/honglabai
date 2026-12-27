@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { DevLogAppFolder, DevLogPost, DevLogStage } from "@/domain/devlog/types";
 
-type Entry = Pick<DevLogPost, "id" | "slug" | "appSlug" | "title" | "summary" | "stage" | "stepNumber" | "tags">;
+type Entry = Pick<DevLogPost, "id" | "slug" | "appSlug" | "title" | "summary" | "stage" | "stepNumber" | "tags"> & { exampleTitle?: string };
 type Props = { folders: DevLogAppFolder[]; posts: Entry[]; initialAppSlug?: string };
 
 const stages: (DevLogStage | "전체")[] = ["전체", "기획·설계", "핵심 구현", "UI/UX", "최적화·검증", "배포·출시"];
@@ -23,7 +23,9 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
     if (selected && post.appSlug !== selected.appSlug) return false;
     if (curated && features.get(post.appSlug)?.step !== post.stepNumber) return false;
     if (stage !== "전체" && stage !== post.stage) return false;
-    return !q || [names.get(post.appSlug), features.get(post.appSlug)?.step === post.stepNumber && features.get(post.appSlug)?.title, post.title, post.summary, ...post.tags].join(" ").toLowerCase().includes(q);
+    const featuredTitle = features.get(post.appSlug)?.step === post.stepNumber ? features.get(post.appSlug)?.title : undefined;
+    return !q || [names.get(post.appSlug), featuredTitle, post.title, post.summary, post.exampleTitle, ...post.tags]
+      .filter(Boolean).join(" ").toLowerCase().includes(q);
   });
   const clear = () => { setStage("전체"); setQuery(""); setShowAll(false); };
 
@@ -50,7 +52,7 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
       <section id="experiments" aria-label="설계 노트 찾기" className="scroll-mt-28 space-y-4">
         <label className="block">
           <span className="mb-2 block text-sm font-semibold">{selected ? selected.shortName : "전체 앱"}에서 검색</span>
-          <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="제목, 앱 이름, 기술 키워드 검색" className="min-h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base placeholder:text-zinc-500" />
+          <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="제목, 예제, 앱 이름, 기술 키워드 검색" className="min-h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base placeholder:text-zinc-500" />
         </label>
         <div className="flex flex-wrap gap-2" role="group" aria-label="개발 단계">
           {stages.map(s => <button type="button" key={s} aria-pressed={stage === s} onClick={() => setStage(s)} className={pill(stage === s)}>{s}</button>)}
@@ -73,6 +75,7 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
                 </div>
                 <h3 className="mt-3 text-lg font-bold leading-snug group-hover:text-lime-800">{curated && feature ? feature.title : post.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-zinc-700">{post.summary}</p>
+                {post.exampleTitle && <p className="mt-3 text-sm leading-6 text-zinc-700"><span className="font-semibold text-lime-900">예제:</span> {post.exampleTitle}</p>}
                 {focus ? <p className="mt-4 text-sm font-bold text-lime-800">{feature.observed ? "실제 화면 · 입력과 캡처 보기" : "독립 실습 · 값 바꿔 보기"}</p> : <p className="mt-4 text-xs font-semibold leading-5 text-zinc-600">{post.tags.join(" · ")}</p>}
               </Link>
             </li>
@@ -82,7 +85,7 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
       {curated && (
         <section id="note-index" aria-labelledby="note-index-title" className="mt-14 scroll-mt-28 border-t border-zinc-200 pt-8">
           <h2 id="note-index-title" className="text-2xl font-black tracking-tight">앱별 전체 목차 · {posts.length}편</h2>
-          <p className="mt-2 text-sm leading-6 text-zinc-700">앱을 선택하면 해당 목차로 이동합니다. 기획부터 출시까지 단계별로 읽어 보세요.</p>
+          <p className="mt-2 text-sm leading-6 text-zinc-700">앱을 선택하면 해당 목차로 이동합니다. 짧은 노트에도 직접 따라 할 수 있는 가상 입력과 기대 결과를 담았습니다.</p>
           <nav aria-label="앱별 목차 바로가기" className="mt-4 flex flex-wrap gap-2">
             {folders.map(folder => (
               <a key={folder.appSlug} className={pill(false)} href={`#notes-${folder.appSlug}`}>{folder.shortName}</a>

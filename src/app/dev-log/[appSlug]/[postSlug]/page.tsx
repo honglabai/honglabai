@@ -1,3 +1,5 @@
+import WorkedExample from "@/components/devlog/WorkedExample";
+import { getWorkedExample } from "@/domain/devlog/expansions";
 import ObservedRun from "@/components/ObservedRun";
 import WorkshopRunner from "@/components/WorkshopRunner";
 import { features } from "@/domain/board/workshops";
@@ -65,6 +67,7 @@ export default async function DevLogPostDetailPage({
     notFound();
   }
 
+  const workedExample = getWorkedExample(post.id);
   const siblingPosts = getDevLogPostsByApp(appSlug);
   const feature = features.get(appSlug);
   const focus = siblingPosts.find(p => p.stepNumber === feature?.step);
@@ -263,6 +266,7 @@ export default async function DevLogPostDetailPage({
 
             <nav aria-label="본문 바로가기" className="my-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-lime-800 underline underline-offset-4">
               <a href="#design">설계 선택</a>
+              {workedExample && <a href="#worked-example">이 글의 예제 따라 하기</a>}
               {feature && focus && <Link href={featured ? "#workshop" : `/dev-log/${appSlug}/${focus.slug}#workshop`}>
                 {featured ? "" : folder.shortName + " · "}{feature.observed ? "실제 화면 기록" : "입력 실습"}
               </Link>}
@@ -315,6 +319,7 @@ export default async function DevLogPostDetailPage({
             {featured && feature && <section id="workshop" className="mt-9 min-w-0 scroll-mt-28 border-t border-zinc-200 pt-7">
               {feature.observed ? <ObservedRun slug={appSlug} /> : <WorkshopRunner slug={appSlug} />}
             </section>}
+            {workedExample && <WorkedExample example={workedExample} />}
             <FieldLab path={`/dev-log/${post.appSlug}/${post.slug}`} />
             <section id="check" className="mt-8 scroll-mt-28 space-y-3">
               <h2 className="text-lg font-extrabold text-zinc-950 flex items-center gap-2">

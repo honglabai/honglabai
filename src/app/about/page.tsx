@@ -178,7 +178,7 @@ export default function AboutPage() {
                 글의 작성·수정 주체는 HongLabAI입니다. 기술 문서의 정리와 예제 작성에는 생성형 AI를 활용합니다. 예시와 측정 결과를 구분하고, 독자가 확인할 수 있는 입력과 판단 기준을 함께 적습니다. 오류는 <Link href="/contact" className="text-accent underline">문의 페이지</Link>로 글 주소와 함께 알려주세요.
               </p>
               <p className="mt-3 text-sm leading-6 text-zinc-300">
-                <strong>2026. 12. 28. 관찰 기록과 입력 실습</strong> · <Link href="/dev-log#experiments" className="text-accent underline">앱별 대표 노트</Link>에 PX 구매 가이드·큐노트·슬기로운 병영생활의 공개 화면과 입력 조건을 남겼습니다. 다른 9개 앱의 실습 40개 사례는 실제 앱의 시험 결과가 아니라 설계 원리를 따로 계산해 보는 예제입니다.
+                <strong>2026. 12. 28. 관찰 기록과 입력 실습</strong> · <Link href="/dev-log#experiments" className="text-accent underline">앱별 대표 노트</Link>에 PX 구매 가이드·큐노트·슬기로운 병영생활의 공개 화면과 입력 조건을 남겼습니다. 다른 9개 앱의 실습 40개 사례는 실제 앱의 시험 결과가 아니라 설계 원리를 따로 계산해 보는 예제입니다. 이어 <Link href="/dev-log#note-index" className="text-accent underline">나머지 설계 노트 108편</Link>에도 글마다 다른 가상 입력·재현 절차·기대 결과·경계 조건을 넣었습니다.
               </p>
               <p className="mt-3 text-sm leading-6 text-zinc-300">
                 <strong>2026. 12. 27. 실습 추가</strong> · <Link href="/#field-lab" className="text-accent underline">생활 계산기 3종</Link>과 <Link href="/dev-log#note-index" className="text-accent underline">앱별 점검표</Link>를 공개했습니다. 설계 노트마다 구현 항목을 직접 확인하고 기대 동작과 관찰 결과를 텍스트 파일로 남길 수 있습니다.
