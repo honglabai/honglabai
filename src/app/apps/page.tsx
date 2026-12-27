@@ -77,7 +77,7 @@ export default async function AppsPage() {
             <p className="mb-3 text-sm font-bold tracking-[0.24em] text-zinc-500 uppercase">App Portfolio</p>
             <h1 className="mb-6 text-4xl font-black md:text-6xl">만들고 운영하는 앱을 한곳에서</h1>
             <p className="text-lg leading-relaxed text-zinc-500">
-              HongLabAI가 기획하고 개발해 실제 공개 및 운영 중인 앱과 디지털 제품을 소개합니다.
+              앱을 선택해 첫 사용법과 설계 노트를 살펴보세요. 공개 화면을 확인한 기록과 직접 값을 바꿔 보는 교육용 실습을 구분해 두었습니다.
             </p>
           </div>
 

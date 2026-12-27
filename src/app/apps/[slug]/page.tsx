@@ -1,4 +1,4 @@
-import PublisherScript from "@/components/PublisherScript";
+import { features } from "@/domain/board/workshops";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -305,6 +305,8 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
   ].filter((entry): entry is [string, string] => Boolean(entry[1]));
   const firstUseGuide = firstUseGuides.get(app.slug);
   const devLogPosts = getDevLogPostsByApp(app.slug);
+  const feature = features.get(app.slug);
+  const focus = devLogPosts.find(p => p.stepNumber === feature?.step);
 
   const appJsonLd = {
     "@context": "https://schema.org",
@@ -358,7 +360,6 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
-      <PublisherScript />
       <Navbar />
       <main id="main-content" className="px-6 pt-36 pb-24">
         <article className="container mx-auto max-w-4xl">
@@ -426,6 +427,12 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
                   </a>
                 ))}
               </div>
+              {focus && feature && <aside className="mt-8 rounded-2xl bg-zinc-950 p-5 text-white sm:p-7">
+                <p className="text-sm font-bold text-lime-200">{feature.observed ? "실제 화면 기록 · 2026. 12. 27." : "독립 실습 · 가상 데이터"}</p>
+                <h2 className="mt-2 text-xl font-bold leading-snug">{feature.title}</h2>
+                <p className="mt-2 text-sm leading-6 text-zinc-200">{feature.observed ? "입력 조건과 화면 캡처를 대조하고, 결과가 달라질 수 있는 부분을 확인하세요." : "앱을 설치하지 않고도 입력을 바꿔 결과를 비교할 수 있습니다. 실제 앱과 별개로 만든 교육용 예시입니다."}</p>
+                <Link className="mt-4 inline-block font-bold text-lime-200 underline underline-offset-4" href={`/dev-log/${app.slug}/${focus.slug}#workshop`}>{feature.observed ? "입력과 관찰 결과 보기" : "사례를 골라 실습하기"}</Link>
+              </aside>}
               {firstUseGuide ? (
                 <section
                   id="quick-start"

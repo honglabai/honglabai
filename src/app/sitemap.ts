@@ -8,7 +8,7 @@ import { ALL_DEVLOG_POSTS, DEVLOG_REVISED, DEVLOG_APP_FOLDERS } from "@/domain/d
 export const revalidate = 3600;
 
 const previousReview = "2026-12-21";
-const labRelease = "2026-12-27";
+const labRelease = DEVLOG_REVISED;
 const staticRoutes = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/apps", changeFrequency: "weekly" as const, priority: 0.9 },
@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...apps.map((app) => ({
       url: `${siteUrl}/apps/${app.slug}`,
       ...(DEVLOG_APP_FOLDERS.some((folder) => folder.appSlug === app.slug)
-        ? { lastModified: new Date(Math.max(Date.parse(`${app.slug === "mbtitarot" ? labRelease : previousReview}T00:00:00+09:00`), Date.parse(app.updated_at ?? app.published_at ?? "") || 0)) }
+        ? { lastModified: new Date(Math.max(Date.parse(`${labRelease}T00:00:00+09:00`), Date.parse(app.updated_at ?? app.published_at ?? "") || 0)) }
         : app.updated_at || app.published_at ? { lastModified: new Date(app.updated_at ?? app.published_at!) } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.8,
