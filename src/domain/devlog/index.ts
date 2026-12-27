@@ -6,7 +6,7 @@ import { DEVLOG_POSTS_PART4 } from "./data-part4";
 
 export type { DevLogAppFolder, DevLogPost, DevLogStage };
 
-export const DEVLOG_REVISED = "2026-12-27";
+export const DEVLOG_REVISED = "2026-12-28";
 
 export const DEVLOG_STAGES: DevLogStage[] = [
   "기획·설계",

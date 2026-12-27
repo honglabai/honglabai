@@ -1,16 +1,13 @@
 "use client";
 
+import { features } from "@/domain/board/workshops";
 import Link from "next/link";
 import { useState } from "react";
 import type { DevLogAppFolder, DevLogPost, DevLogStage } from "@/domain/devlog/types";
 
 type Entry = Pick<DevLogPost, "id" | "slug" | "appSlug" | "title" | "summary" | "stage" | "stepNumber" | "tags">;
 type Props = { folders: DevLogAppFolder[]; posts: Entry[]; initialAppSlug?: string };
-const picks: Record<string, number> = {
-  couponz: 4, "korean-crossword-puzzle": 3, "my-love-sudoku": 3, mbtitarot: 6,
-  miliyday: 9, "network-crm": 4, pxguide: 3, pagol: 8, cuenote: 6,
-  "merge-bistro": 4, "last-trench": 7, maeumgongdeok: 5,
-};
+
 const stages: (DevLogStage | "전체")[] = ["전체", "기획·설계", "핵심 구현", "UI/UX", "최적화·검증", "배포·출시"];
 const pill = (on: boolean) => `inline-flex min-h-10 items-center rounded-full border px-3 py-2 text-sm font-semibold transition ${on ? "border-zinc-950 bg-zinc-950 text-accent" : "border-zinc-200 bg-white text-zinc-800 hover:border-lime-600"}`;
 
@@ -24,9 +21,9 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
   const curated = !selected && !q && stage === "전체" && !showAll;
   const entries = posts.filter(post => {
     if (selected && post.appSlug !== selected.appSlug) return false;
-    if (curated && picks[post.appSlug] !== post.stepNumber) return false;
+    if (curated && features.get(post.appSlug)?.step !== post.stepNumber) return false;
     if (stage !== "전체" && stage !== post.stage) return false;
-    return !q || [names.get(post.appSlug), post.title, post.summary, ...post.tags].join(" ").toLowerCase().includes(q);
+    return !q || [names.get(post.appSlug), features.get(post.appSlug)?.step === post.stepNumber && features.get(post.appSlug)?.title, post.title, post.summary, ...post.tags].join(" ").toLowerCase().includes(q);
   });
   const clear = () => { setStage("전체"); setQuery(""); setShowAll(false); };
 
@@ -35,7 +32,7 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
       <header className="mb-6 rounded-3xl border border-zinc-200 bg-white p-5 sm:p-9">
         <p className="text-sm font-bold text-lime-800">HongLabAI · 개발 과정</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-5xl">앱 설계 노트</h1>
-        <p className="mt-4 max-w-3xl leading-7 text-zinc-700">만료일은 자정에 어떻게 바뀔까요? 한글을 조합하는 중에 다음 칸으로 넘어가면 어떻게 될까요? {folders.length}개 앱에서 만나는 문제를 설계 이유와 직접 해 볼 점검 예시로 풀었습니다.</p>
+        <p className="mt-4 max-w-3xl leading-7 text-zinc-700">만료일은 자정에 어떻게 바뀔까요? 같은 원고를 천천히 넘기면 시간이 얼마나 더 필요할까요? {folders.length}개 앱에서 만나는 문제를 설계 이유와 직접 해 볼 점검 예시로 풀었습니다.</p>
         {curated && <a href="#note-index" className="mt-3 inline-block text-sm font-bold text-lime-800 underline underline-offset-4">전체 {posts.length}편 목차로 바로가기</a>}
         <nav aria-label="앱별 설계 노트" className="mt-6 flex flex-wrap gap-2">
           <Link className={pill(!selected)} href="/dev-log" aria-current={!selected ? "page" : undefined}>전체 앱</Link>
@@ -50,7 +47,7 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
           <Link className="mt-3 inline-block text-sm font-semibold text-lime-800 underline underline-offset-4" href={`/apps/${selected.appSlug}#quick-start`}>첫 사용 실습과 앱 정보 보기</Link>
         </div>}
       </header>
-      <section aria-label="설계 노트 찾기" className="space-y-4">
+      <section id="experiments" aria-label="설계 노트 찾기" className="scroll-mt-28 space-y-4">
         <label className="block">
           <span className="mb-2 block text-sm font-semibold">{selected ? selected.shortName : "전체 앱"}에서 검색</span>
           <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="제목, 앱 이름, 기술 키워드 검색" className="min-h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 text-base placeholder:text-zinc-500" />
@@ -59,24 +56,27 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
           {stages.map(s => <button type="button" key={s} aria-pressed={stage === s} onClick={() => setStage(s)} className={pill(stage === s)}>{s}</button>)}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-          <h2 className="text-xl font-black" aria-live="polite">{curated ? "앱별로 한 편씩" : "조건에 맞는 노트"} · {entries.length}편</h2>
+          <h2 className="text-xl font-black" aria-live="polite">{curated ? "앱별 대표 실습과 관찰 기록" : "조건에 맞는 노트"} · {entries.length}편</h2>
           {!selected && !q && stage === "전체" && <button type="button" onClick={() => setShowAll(!showAll)} className="min-h-10 text-sm font-semibold text-lime-800 underline underline-offset-4">{curated ? `전체 ${posts.length}편 펼치기` : "추천 글만 보기"}</button>}
         </div>
         {!entries.length && <div className="rounded-2xl border border-zinc-200 bg-white p-6"><p>일치하는 글이 없습니다. 검색어나 개발 단계를 바꿔 보세요.</p><button type="button" className="mt-4 font-semibold underline" onClick={clear}>검색과 필터 초기화</button></div>}
         <ol className="grid gap-4 md:grid-cols-2">
-          {entries.map(post => (
+          {entries.map(post => {
+            const feature = features.get(post.appSlug);
+            const focus = feature?.step === post.stepNumber;
+            return (
             <li key={post.id}>
-              <Link prefetch={false} href={`/dev-log/${post.appSlug}/${post.slug}`} className="group block h-full rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-lime-600 sm:p-6">
+              <Link prefetch={false} href={`/dev-log/${post.appSlug}/${post.slug}${curated ? "#workshop" : ""}`} className="group block h-full rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-lime-600 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                   <span className="rounded-md bg-zinc-950 px-2 py-1 font-mono text-accent">{String(post.stepNumber).padStart(2,"0")}</span>
                   <span>{names.get(post.appSlug)}</span><span className="text-lime-800">{post.stage}</span>
                 </div>
-                <h3 className="mt-3 text-lg font-bold leading-snug group-hover:text-lime-800">{post.title}</h3>
+                <h3 className="mt-3 text-lg font-bold leading-snug group-hover:text-lime-800">{curated && feature ? feature.title : post.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-zinc-700">{post.summary}</p>
-                <p className="mt-4 text-xs font-semibold leading-5 text-zinc-600">{post.tags.join(" · ")}</p>
+                {focus ? <p className="mt-4 text-sm font-bold text-lime-800">{feature.observed ? "실제 화면 · 입력과 캡처 보기" : "독립 실습 · 값 바꿔 보기"}</p> : <p className="mt-4 text-xs font-semibold leading-5 text-zinc-600">{post.tags.join(" · ")}</p>}
               </Link>
             </li>
-          ))}
+          );})}
         </ol>
       </section>
       {curated && (

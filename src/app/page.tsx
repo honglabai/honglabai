@@ -108,6 +108,7 @@ export default async function HomePage() {
           <nav aria-label="AI 실습 바로가기" className="mx-auto flex max-w-6xl flex-wrap gap-4 border-t border-zinc-200 py-5 text-sm font-bold text-lime-800">
             <Link href="/ai-board/hybrid-search-rag-architecture#lab" className="underline underline-offset-4">두 검색 결과를 합쳐 순위 비교하기</Link>
             <Link href="/ai-board/semantic-caching-70-percent-cost-reduction#lab" className="underline underline-offset-4">AI 응답 재사용 손익분기점 구하기</Link>
+            <Link href="/dev-log#experiments" className="underline underline-offset-4">공개 앱 관찰 기록 3건과 입력 실습 9개 보기</Link>
             <Link href="/dev-log#note-index" className="underline underline-offset-4">앱별 설계 노트와 점검표 찾기</Link>
           </nav>
         </div>

@@ -1,4 +1,6 @@
-import PublisherScript from "@/components/PublisherScript";
+import ObservedRun from "@/components/ObservedRun";
+import WorkshopRunner from "@/components/WorkshopRunner";
+import { features } from "@/domain/board/workshops";
 import { CheckRecord, FieldLab } from "@/components/FieldLab";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -64,6 +66,9 @@ export default async function DevLogPostDetailPage({
   }
 
   const siblingPosts = getDevLogPostsByApp(appSlug);
+  const feature = features.get(appSlug);
+  const focus = siblingPosts.find(p => p.stepNumber === feature?.step);
+  const featured = focus?.slug === post.slug;
   const sharedCover = post.heroImage === folder.coverImage || siblingPosts.filter((item) => item.heroImage === post.heroImage).length > 1;
   const currentIdx = siblingPosts.findIndex((p) => p.slug === post.slug);
   const prevPost = currentIdx > 0 ? siblingPosts[currentIdx - 1] : null;
@@ -122,7 +127,6 @@ export default async function DevLogPostDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <PublisherScript />
       <Navbar />
       <main id="main-content" className="mx-auto max-w-7xl px-4 sm:px-6 pt-28 pb-24">
         {/* Breadcrumb */}
@@ -259,6 +263,9 @@ export default async function DevLogPostDetailPage({
 
             <nav aria-label="본문 바로가기" className="my-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-lime-800 underline underline-offset-4">
               <a href="#design">설계 선택</a>
+              {feature && focus && <Link href={featured ? "#workshop" : `/dev-log/${appSlug}/${focus.slug}#workshop`}>
+                {featured ? "" : folder.shortName + " · "}{feature.observed ? "실제 화면 기록" : "입력 실습"}
+              </Link>}
               <a href="#check">직접 점검하고 기록하기</a>
               <Link href={`/apps/${post.appSlug}#quick-start`}>{folder.shortName} 사용법</Link>
             </nav>
@@ -305,6 +312,9 @@ export default async function DevLogPostDetailPage({
                 <figcaption className="border-t border-zinc-200 bg-white px-4 py-2.5 text-center text-sm text-zinc-600">{post.imageCaption}</figcaption>
               </figure>
             )}
+            {featured && feature && <section id="workshop" className="mt-9 min-w-0 scroll-mt-28 border-t border-zinc-200 pt-7">
+              {feature.observed ? <ObservedRun slug={appSlug} /> : <WorkshopRunner slug={appSlug} />}
+            </section>}
             <FieldLab path={`/dev-log/${post.appSlug}/${post.slug}`} />
             <section id="check" className="mt-8 scroll-mt-28 space-y-3">
               <h2 className="text-lg font-extrabold text-zinc-950 flex items-center gap-2">
@@ -319,7 +329,7 @@ export default async function DevLogPostDetailPage({
 
             <aside className="mt-8 rounded-2xl border border-zinc-200 p-5 text-sm leading-6 text-zinc-700">
               <strong>이 글의 범위</strong>
-              <p className="mt-1">{folder.shortName}을 사례로 든 설계 노트입니다. 점검 예시는 기대 동작을 설명하며, 기기별 성능 측정이나 출시 버전의 시험 결과를 뜻하지 않습니다.</p>
+              <p className="mt-1">{folder.shortName}을 사례로 든 설계 노트입니다. 직접 점검하기의 항목은 기대 동작입니다. 실제 화면 기록으로 표시한 부분만 해당 조건에서 관찰한 결과입니다.</p>
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-semibold text-lime-800 underline underline-offset-4">
                 <Link href="/about#editorial">편집·수정 내역</Link>
                 <Link href="/contact">오류 제보</Link>
