@@ -36,6 +36,7 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
         <p className="text-sm font-bold text-lime-800">HongLabAI · 개발 과정</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-5xl">앱 설계 노트</h1>
         <p className="mt-4 max-w-3xl leading-7 text-zinc-700">만료일은 자정에 어떻게 바뀔까요? 한글을 조합하는 중에 다음 칸으로 넘어가면 어떻게 될까요? {folders.length}개 앱에서 만나는 문제를 설계 이유와 직접 해 볼 점검 예시로 풀었습니다.</p>
+        {curated && <a href="#note-index" className="mt-3 inline-block text-sm font-bold text-lime-800 underline underline-offset-4">전체 {posts.length}편 목차로 바로가기</a>}
         <nav aria-label="앱별 설계 노트" className="mt-6 flex flex-wrap gap-2">
           <Link className={pill(!selected)} href="/dev-log" aria-current={!selected ? "page" : undefined}>전체 앱</Link>
           {folders.map(f => (
@@ -78,6 +79,41 @@ export default function DevLogBoardClient({ folders, posts, initialAppSlug }: Pr
           ))}
         </ol>
       </section>
+      {curated && (
+        <section id="note-index" aria-labelledby="note-index-title" className="mt-14 scroll-mt-28 border-t border-zinc-200 pt-8">
+          <h2 id="note-index-title" className="text-2xl font-black tracking-tight">앱별 전체 목차 · {posts.length}편</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-700">앱을 선택하면 해당 목차로 이동합니다. 기획부터 출시까지 단계별로 읽어 보세요.</p>
+          <nav aria-label="앱별 목차 바로가기" className="mt-4 flex flex-wrap gap-2">
+            {folders.map(folder => (
+              <a key={folder.appSlug} className={pill(false)} href={`#notes-${folder.appSlug}`}>{folder.shortName}</a>
+            ))}
+          </nav>
+          <div className="mt-6 grid items-start gap-5 lg:grid-cols-2">
+            {folders.map(folder => {
+              const notes = posts.filter(post => post.appSlug === folder.appSlug)
+                .sort((a, b) => a.stepNumber - b.stepNumber);
+              return (
+                <section key={folder.appSlug} id={`notes-${folder.appSlug}`} className="scroll-mt-28 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-lg font-bold">{folder.shortName}</h3>
+                    <a href="#note-index" className="shrink-0 text-sm text-lime-800 underline underline-offset-4">목차 위로</a>
+                  </div>
+                  <ol className="mt-3 divide-y divide-zinc-100">
+                    {notes.map(post => (
+                      <li key={post.id}>
+                        <Link prefetch={false} href={`/dev-log/${post.appSlug}/${post.slug}`} className="flex min-h-11 items-baseline gap-3 py-2.5 text-sm font-medium leading-6 text-zinc-800 hover:text-lime-800 hover:underline focus-visible:outline-2">
+                          <span className="font-mono text-xs font-bold text-lime-800">{String(post.stepNumber).padStart(2, "0")}</span>
+                          <span className="break-words">{post.title}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
