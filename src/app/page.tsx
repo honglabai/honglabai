@@ -1,4 +1,5 @@
 import PublisherScript from "@/components/PublisherScript";
+import { FieldLab } from "@/components/FieldLab";
 import Link from "next/link";
 import Contact from "@/components/Contact";
 import Features from "@/components/Features";
@@ -57,7 +58,7 @@ const homeFaqJsonLd = {
 };
 
 export default async function HomePage() {
-  const portfolioApps = await getPublishedApps();
+  const portfolioApps = (await getPublishedApps()).filter(app => app.product_status === "live");
 
   return (
     <div className="min-h-screen bg-paper text-zinc-950">
@@ -83,26 +84,33 @@ export default async function HomePage() {
               </span>
             </>
           }
-          description="홍랩AI가 만든 앱을 써 보고, 앱 설계 노트와 AI 실습으로 구현 원리를 확인하세요."
+          description="묶음 상품은 배송비를 더해도 저렴할까요? 내 원고는 2분 안에 읽을 수 있을까요? 직접 계산하고 앱을 만든 과정을 살펴보세요."
           apps={portfolioApps}
         >
           <Link
-            href="/apps"
+            href="#field-lab"
             className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-bold text-zinc-950 shadow-[0_18px_36px_-14px_rgba(180,212,49,0.7)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-accent-strong active:scale-[0.98] sm:text-lg"
           >
-            만든 앱 둘러보기
+            생활 계산기 열기
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>
           </Link>
           <Link
-            href="/ai-board"
+            href="/apps"
             className="inline-flex items-center justify-center rounded-full border border-zinc-300 bg-white/70 px-8 py-4 text-base font-bold text-zinc-900 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-zinc-950 active:scale-[0.98] sm:text-lg"
           >
-            AI 기술 실습 보기
+            만든 앱 둘러보기
           </Link>
         </ScrollVideoHero>
 
+        <div className="px-5 pt-8 sm:px-6"><FieldLab />
+          <nav aria-label="AI 실습 바로가기" className="mx-auto flex max-w-6xl flex-wrap gap-4 border-t border-zinc-200 py-5 text-sm font-bold text-lime-800">
+            <Link href="/ai-board/hybrid-search-rag-architecture#lab" className="underline underline-offset-4">두 검색 결과를 합쳐 순위 비교하기</Link>
+            <Link href="/ai-board/semantic-caching-70-percent-cost-reduction#lab" className="underline underline-offset-4">AI 응답 재사용 손익분기점 구하기</Link>
+            <Link href="/dev-log#note-index" className="underline underline-offset-4">앱별 설계 노트와 점검표 찾기</Link>
+          </nav>
+        </div>
         <FeaturedApps apps={portfolioApps} />
         <section id="start-guides" aria-labelledby="start-guides-title" className="mx-auto max-w-6xl px-6 py-12">
           <h2 id="start-guides-title" className="text-2xl font-bold tracking-tight sm:text-3xl">앱 사용 가이드</h2>

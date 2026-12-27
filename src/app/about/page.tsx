@@ -178,6 +178,18 @@ export default function AboutPage() {
                 글의 작성·수정 주체는 HongLabAI입니다. 기술 문서의 정리와 예제 작성에는 생성형 AI를 활용합니다. 예시와 측정 결과를 구분하고, 독자가 확인할 수 있는 입력과 판단 기준을 함께 적습니다. 오류는 <Link href="/contact" className="text-accent underline">문의 페이지</Link>로 글 주소와 함께 알려주세요.
               </p>
               <p className="mt-3 text-sm leading-6 text-zinc-300">
+                <strong>2026. 12. 27. 실습 추가</strong> · <Link href="/#field-lab" className="text-accent underline">생활 계산기 3종</Link>과 <Link href="/dev-log#note-index" className="text-accent underline">앱별 점검표</Link>를 공개했습니다. 설계 노트마다 구현 항목을 직접 확인하고 기대 동작과 관찰 결과를 텍스트 파일로 남길 수 있습니다.
+              </p>
+              <details className="mt-3 rounded-xl border border-zinc-600 p-4 text-sm leading-6 text-zinc-200">
+                <summary className="cursor-pointer font-bold text-white">계산기 검산 기록과 재현 방법</summary>
+                <p className="mt-3">2026년 12월 27일 배포 전 브라우저에서 예제 값을 바꿔 확인한 결과입니다. 실제 매장 가격이나 발행처의 쿠폰 유효성, 개인의 발화 속도를 측정한 결과는 아닙니다.</p>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  <li>단가 반올림: 낱개 3,000원과 3개 8,400원을 비교했습니다. 배송비 600원은 동액, 599원은 온라인이 1원 저렴했습니다. 개당 가격을 원 단위로 먼저 반올림하면 이 차이가 사라집니다.</li>
+                  <li>시간 제한: 640자, 분당 320자, 휴식 20초에서 총 140초였습니다. 제한이 120초라면 낭독에 쓸 수 있는 100초에 맞춰 최대 533자입니다. 속도 0은 계산하지 않고 입력 안내를 표시했습니다.</li>
+                  <li>윤일 경계: 만료일을 2028년 2월 29일로 두고 기준일을 2월 28일에서 3월 1일까지 하루씩 옮겼습니다. 하루 남음, 당일까지 가능, 하루 지남 순으로 표시됐습니다.</li>
+                </ul>
+              </details>
+              <p className="mt-3 text-sm leading-6 text-zinc-300">
                 <strong>2026. 12. 21. 수정</strong> · 앱 설계 노트의 측정 조건이 없는 성능 수치와 보장 표현을 정리하고, 결과 보고 대신 직접 해 볼 수 있는 점검 예시를 실었습니다. 공용 홍보 이미지는 개별 기능의 증빙으로 쓰지 않습니다.
               </p>
             </div>

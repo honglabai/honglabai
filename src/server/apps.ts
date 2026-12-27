@@ -339,6 +339,14 @@ export async function getAdminAppById(id: string) {
   return data as AppRecord | null;
 }
 
+// Keep the portfolio and walkthrough available while the external domain is offline.
+function withPublicAvailability(app: AppRecord): AppRecord {
+  if (app.slug === "mbtitarot" && app.web_url && /^https:\/\/(www\.)?mbtitarot\.co\.kr(\/|$)/i.test(app.web_url)) {
+    return { ...app, web_url: null, product_status: "maintenance", tagline: "외부 연결 점검 중 · 카드 해석 연습 예제는 이용 가능합니다." };
+  }
+  return app;
+}
+
 export async function getPublishedApps(options: { featured?: boolean; limit?: number } = {}) {
   const supabase = createPublicSupabaseClient();
   if (!supabase) {
@@ -349,7 +357,7 @@ export async function getPublishedApps(options: { featured?: boolean; limit?: nu
     if (options.limit) {
       apps = apps.slice(0, options.limit);
     }
-    return apps;
+    return apps.map(withPublicAvailability);
   }
 
   let query = supabase
@@ -373,12 +381,15 @@ export async function getPublishedApps(options: { featured?: boolean; limit?: nu
     return [];
   }
 
-  return (data ?? []) as AppRecord[];
+  return ((data ?? []) as AppRecord[]).map(withPublicAvailability);
 }
 
 export async function getPublishedAppBySlug(slug: string) {
   const supabase = createPublicSupabaseClient();
-  if (!supabase) return STATIC_PORTFOLIO_APPS.find((app) => app.slug === slug) ?? null;
+  if (!supabase) {
+    const app = STATIC_PORTFOLIO_APPS.find(item => item.slug === slug);
+    return app ? withPublicAvailability(app) : null;
+  }
 
   const { data, error } = await supabase
     .from("apps")
@@ -394,5 +405,5 @@ export async function getPublishedAppBySlug(slug: string) {
     return null;
   }
 
-  return data as AppRecord | null;
+  return data ? withPublicAvailability(data as AppRecord) : null;
 }

@@ -7,6 +7,8 @@ import { ALL_DEVLOG_POSTS, DEVLOG_REVISED, DEVLOG_APP_FOLDERS } from "@/domain/d
 // Regenerate hourly so a newly published app appears without a redeploy.
 export const revalidate = 3600;
 
+const previousReview = "2026-12-21";
+const labRelease = "2026-12-27";
 const staticRoutes = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/apps", changeFrequency: "weekly" as const, priority: 0.9 },
@@ -27,14 +29,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes.map((route) => ({
       url: `${siteUrl}${route.path}`,
       ...(["", "/dev-log", "/ai-board", "/about", "/contact", "/privacy", "/apps"].includes(route.path)
-        ? { lastModified: new Date(`${DEVLOG_REVISED}T00:00:00+09:00`) } : {}),
+        ? { lastModified: new Date(`${["/ai-board", "/contact", "/privacy"].includes(route.path) ? previousReview : labRelease}T00:00:00+09:00`) } : {}),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
     ...apps.map((app) => ({
       url: `${siteUrl}/apps/${app.slug}`,
       ...(DEVLOG_APP_FOLDERS.some((folder) => folder.appSlug === app.slug)
-        ? { lastModified: new Date(Math.max(Date.parse(`${DEVLOG_REVISED}T00:00:00+09:00`), Date.parse(app.updated_at ?? app.published_at ?? "") || 0)) }
+        ? { lastModified: new Date(Math.max(Date.parse(`${app.slug === "mbtitarot" ? labRelease : previousReview}T00:00:00+09:00`), Date.parse(app.updated_at ?? app.published_at ?? "") || 0)) }
         : app.updated_at || app.published_at ? { lastModified: new Date(app.updated_at ?? app.published_at!) } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.8,
