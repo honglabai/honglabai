@@ -1,4 +1,5 @@
 import PublisherScript from "@/components/PublisherScript";
+import { CheckRecord, FieldLab } from "@/components/FieldLab";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -243,20 +244,22 @@ export default async function DevLogPostDetailPage({
                     </span>
                   ))}
                 </div>
-                <a
+                {folder.appSlug === "mbtitarot" ? (
+                  <span className="text-sm font-semibold text-zinc-700">외부 앱 연결 점검 중 · 아래 설계 사례는 계속 읽을 수 있습니다.</span>
+                ) : <a
                   href={folder.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 rounded-full bg-accent px-4 py-1.5 text-xs font-bold text-zinc-950 hover:bg-accent-strong transition"
                 >
                   {folder.shortName} 실행하기 ↗
-                </a>
+                </a>}
               </div>
             </header>
 
             <nav aria-label="본문 바로가기" className="my-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-lime-800 underline underline-offset-4">
               <a href="#design">설계 선택</a>
-              <a href="#check">직접 점검하기</a>
+              <a href="#check">직접 점검하고 기록하기</a>
               <Link href={`/apps/${post.appSlug}#quick-start`}>{folder.shortName} 사용법</Link>
             </nav>
 
@@ -284,24 +287,6 @@ export default async function DevLogPostDetailPage({
               </div>
             </section>
 
-            {/* Section 3: Implementation Details */}
-            <section className="mt-8 space-y-3">
-              <h2 className="text-lg font-extrabold text-zinc-950 flex items-center gap-2">
-                <span className="inline-block h-5 w-1.5 rounded-full bg-zinc-950" />
-                구현할 때 확인할 항목
-              </h2>
-              <ul className="space-y-2.5 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-5">
-                {post.implementationDetails.map((detail, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm leading-6 text-zinc-800">
-                    <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-[10px] font-bold text-accent">
-                      ✓
-                    </span>
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
             {/* Optional Section: Core Code / Config Snippet */}
             {post.codeSnippet && (
               <section className="mt-8 space-y-2.5">
@@ -320,7 +305,8 @@ export default async function DevLogPostDetailPage({
                 <figcaption className="border-t border-zinc-200 bg-white px-4 py-2.5 text-center text-sm text-zinc-600">{post.imageCaption}</figcaption>
               </figure>
             )}
-            <section id="check" className="mt-8 space-y-3">
+            <FieldLab path={`/dev-log/${post.appSlug}/${post.slug}`} />
+            <section id="check" className="mt-8 scroll-mt-28 space-y-3">
               <h2 className="text-lg font-extrabold text-zinc-950 flex items-center gap-2">
                 <span className="inline-block h-5 w-1.5 rounded-full bg-emerald-600" />
                 직접 점검하기
@@ -328,6 +314,7 @@ export default async function DevLogPostDetailPage({
               <p className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 text-sm sm:text-base leading-7 font-medium text-emerald-950">
                 {post.outcome}
               </p>
+              <CheckRecord key={post.id} title={post.title} checks={post.implementationDetails} expected={post.outcome} url={articleUrl} />
             </section>
 
             <aside className="mt-8 rounded-2xl border border-zinc-200 p-5 text-sm leading-6 text-zinc-700">
